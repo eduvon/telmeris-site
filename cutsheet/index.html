@@ -87,7 +87,7 @@
         </div>
         <p class="note">The demo uses a made-up farm and processor. Nothing is sent anywhere.</p>
       </div>
-      <div class="phone"><img src="img/phone-front.jpg" width="780" height="1688" alt="The cut sheet on a phone, on the front cuts step, with a ribeye photo and a running take-home estimate." /></div>
+      <div class="phone"><img id="hero-phone" src="img/phone-front.jpg" width="780" height="1688" alt="The cut sheet on a phone, on the front cuts step, with a ribeye photo and a running take-home estimate." /></div>
     </div>
   </div>
 </div>
@@ -181,4 +181,7 @@
       .catch(fail);
   });
 })();
+</script>
+<script>/* PREVIEW ONLY (branch claude/cutsheet-hero-options): ?hero=loin or ?hero=sizes swaps the hero phone. Remove before merging. */
+(function(){var h=new URLSearchParams(location.search).get('hero');if(h==='loin'||h==='sizes')document.getElementById('hero-phone').src='img/phone-'+h+'.jpg';})();
 </script></body></html>
