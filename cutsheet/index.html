@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A phone-friendly cut sheet for bulk beef shares. Customers pick their cuts in plain English, and your processor gets a complete, checked cut sheet." />
+  <meta name="theme-color" content="#2a1d18" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Customers pick their cuts. Your processor gets a clean cut sheet." />
+  <meta property="og:description" content="A phone-friendly cut sheet for farms that sell beef by the share. Built by Telmeris." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1782199483817-54eee491cbd9?auto=format&fit=crop&q=75&w=1200&h=630" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Cattle grazing in a wide green pasture" />
+  <meta property="og:url" content="https://telmeris.com/cutsheet/" />
+  <meta property="og:site_name" content="Telmeris" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>Beef Cut Sheet for Farms — Telmeris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <style>
+    :root{--bg:#faf6f0;--paper:#fff;--ink:#241a16;--muted:#5a4b43;--line:#e6dcd2;--red:#8b2e1f;--red-dark:#6e2216;--red-soft:#f6e7e1;--wheat:#f3e6d6;--night:#2a1d18;--max:1080px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:Amiko,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid #ffe56a;outline-offset:3px;border-radius:6px}
+    h1,h2,.serif{font-family:Amiri,Georgia,serif;font-weight:700}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:0 auto}
+    .hero{position:relative;color:#fff;background:var(--night);overflow:hidden;min-height:min(760px,100svh)}
+    .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+    .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,10,6,.86) 0%,rgba(18,10,6,.62) 48%,rgba(18,10,6,.25) 100%),linear-gradient(180deg,rgba(18,10,6,.35) 0%,rgba(18,10,6,0) 30%)}
+    .hero>.wrap{position:relative}
+    header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0}
+    .brand{display:flex;align-items:center;gap:14px}.brand-mark{width:46px;height:46px;border-radius:50%;background:#9a3a26;color:#f6efe4;display:grid;place-items:center;font-family:Amiri,Georgia,serif;font-size:28px;line-height:1;padding-top:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.brand-rule{width:1.5px;height:42px;background:#c9a877;flex:none}.brand-text{display:flex;flex-direction:column;gap:3px}.brand-name{font-family:Amiri,Georgia,serif;font-size:26px;line-height:1;color:#f6efe4}.brand-by{font-family:Amiri,Georgia,serif;font-size:12px;letter-spacing:.22em;color:#c9b89c;line-height:1}
+    nav{display:flex;gap:24px;align-items:center;font-size:14px;font-weight:600}nav a{white-space:nowrap;opacity:.9}nav a:hover{opacity:1}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding:56px 0 90px}
+    .eyebrow,.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;margin-bottom:16px}.eyebrow{color:#f3e6d6}.kicker{color:var(--red)}
+    h1{font-size:clamp(40px,6vw,66px);line-height:1.04;margin:0;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+    .lead{color:rgba(255,255,255,.92);font-size:clamp(17px,2vw,19px);line-height:1.7;max-width:580px;margin:22px 0 0}
+    .actions{display:flex;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+    .button{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--red);background:var(--red);color:#fff;border-radius:999px;padding:13px 24px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-family:inherit;cursor:pointer}.button:hover{background:var(--red-dark);border-color:var(--red-dark)}
+    .button.ghost{background:transparent;border-color:rgba(255,255,255,.75)}.button.ghost:hover{background:rgba(255,255,255,.12)}
+    .button.small{padding:9px 16px;font-size:12px}
+    .note{color:rgba(255,255,255,.72);font-size:13px;margin-top:14px}
+    .phone{position:relative;justify-self:center;width:min(270px,100%);border-radius:34px;padding:9px;background:#1d1411;box-shadow:0 30px 70px rgba(0,0,0,.45)}.phone img{display:block;width:100%;height:auto;border-radius:26px}
+    section{padding:80px 0;border-top:1px solid var(--line)}section.first{border-top:0}
+    .head{display:flex;justify-content:space-between;gap:48px;align-items:flex-end;margin-bottom:36px}
+    h2{font-size:clamp(30px,4.2vw,44px);line-height:1.1;margin:0;max-width:620px}
+    .intro{color:var(--muted);max-width:440px;line-height:1.75;margin:0;font-size:16px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px}.num{color:var(--red);font-size:11px;letter-spacing:.14em;font-weight:700}.card h3{font-size:19px;font-weight:700;margin:14px 0 8px;line-height:1.3}.card p{color:var(--muted);line-height:1.65;font-size:15px;margin:0}
+    .who{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.who-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.who-card img{display:block;width:100%;height:190px;object-fit:cover;background:var(--wheat)}.who-body{padding:22px 24px 26px}.who-card h3{font-family:Amiri,Georgia,serif;font-size:24px;line-height:1.15;margin:10px 0 12px}.who-card ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}.who-card li{position:relative;padding-left:24px;color:var(--muted);font-size:15px;line-height:1.55}.who-card li:before{content:"✓";position:absolute;left:0;top:0;color:var(--red);font-weight:700}.who-card li.soon-li{color:var(--ink);font-style:italic}.who-card li.soon-li:before{content:"→"}
+    .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.shots figure{margin:0}.shots .phone{width:100%;max-width:270px;box-shadow:0 20px 50px rgba(36,26,22,.22)}.shots figcaption{color:var(--muted);font-size:15px;line-height:1.6;margin:18px auto 0;max-width:270px}.shots figcaption b{display:block;color:var(--ink);font-weight:700;margin-bottom:3px}
+    .video{aspect-ratio:16/9;width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--night)}.video iframe{width:100%;height:100%;border:0}
+    .steps{list-style:none;padding:0;margin:0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}.steps li:before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}.steps b{display:block;font-weight:700;margin-bottom:3px}.steps span{color:var(--muted);line-height:1.6;font-size:15px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+    .soon{border:2px dashed rgba(139,46,31,.45);border-radius:18px;padding:28px;background:var(--wheat)}.soon p{color:var(--muted);line-height:1.7;margin:12px 0 0}.soon ul{color:var(--ink);line-height:1.9;font-size:15px;margin:14px 0 0;padding-left:18px}
+    .contact-band{background:var(--night);color:#fff;border-top:0}.contact-band .kicker{color:#f3e6d6}.contact-band .intro{color:rgba(255,255,255,.8)}
+    .lead-form{display:grid;gap:14px;background:var(--paper);color:var(--ink);border-radius:18px;padding:26px}.lead-form label{display:grid;gap:6px;font-size:14px;font-weight:700}.lead-form input,.lead-form textarea{font:inherit;font-size:15px;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.lead-form textarea{min-height:110px;resize:vertical}.lead-form input:focus,.lead-form textarea:focus{outline:2px solid var(--red);outline-offset:1px}.lead-form button{justify-self:start}.lead-form button[disabled]{opacity:.6}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hp{position:absolute;left:-9999px}.form-error{color:var(--red);font-size:14px;margin:0}.thanks{background:var(--paper);color:var(--ink);border-radius:18px;padding:28px}.thanks h3{font-family:Amiri,Georgia,serif;font-size:26px;margin:0 0 8px}.thanks p{color:var(--muted);line-height:1.7;margin:0}.thanks .kicker{color:var(--red)}
+    .email{color:#ffe0c4;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    footer{padding:24px 0 32px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:13px}footer a{text-decoration:underline;text-underline-offset:3px}
+    [hidden]{display:none!important}
+    @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:44px;padding:36px 0 64px}.hero .phone{width:250px}.hero-shade{background:linear-gradient(180deg,rgba(18,10,6,.55) 0%,rgba(18,10,6,.8) 55%,rgba(18,10,6,.92) 100%)}.head{display:block}.intro{margin-top:16px}.grid,.who{grid-template-columns:1fr}.shots{grid-template-columns:1fr;gap:44px}.shots figure{text-align:center}.shots figcaption{text-align:left}.two{grid-template-columns:1fr;gap:40px}}
+    @media(max-width:600px){.wrap{width:calc(100% - 36px)}header{padding:16px 0}.brand{gap:10px}.brand-mark{width:36px;height:36px;font-size:22px}.brand-rule{display:none}.brand-name{font-size:20px}.brand-by{font-size:10px;letter-spacing:.16em}nav{gap:12px}nav a:not(.button){display:none}section{padding:60px 0}.row{grid-template-columns:1fr}footer{flex-direction:column}}
+  </style>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7ddf3082aa69491ea19aec872f5da1a3"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="hero">
+  <img class="hero-photo" src="https://images.unsplash.com/photo-1782199483817-54eee491cbd9?auto=format&fit=crop&q=70&w=1600" srcset="https://images.unsplash.com/photo-1782199483817-54eee491cbd9?auto=format&fit=crop&q=70&w=900 900w, https://images.unsplash.com/photo-1782199483817-54eee491cbd9?auto=format&fit=crop&q=70&w=1600 1600w, https://images.unsplash.com/photo-1782199483817-54eee491cbd9?auto=format&fit=crop&q=70&w=2400 2400w" sizes="100vw" alt="" fetchpriority="high" />
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./" aria-label="Beef Cut Sheet by Telmeris"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-rule" aria-hidden="true"></span><span class="brand-text"><span class="brand-name">Beef Cut Sheet</span><span class="brand-by">BY TELMERIS</span></span></a>
+      <nav><a href="#how">How it works</a><a href="#contact">Contact</a><a href="https://cutsheet-demo.up.railway.app/" class="button small">Try the demo</a></nav>
+    </header>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">For farms that sell beef by the share</div>
+        <h1>Customers pick their cuts. Your processor gets a clean cut sheet.</h1>
+        <p class="lead">A phone-friendly cut sheet for bulk beef. Your customers choose each cut step by step, in plain English, and a complete, checked sheet goes straight to your processor. No more walking people through it on the phone.</p>
+        <div class="actions">
+          
+          <a class="button" href="https://cutsheet-demo.up.railway.app/">Try the demo</a>
+          <a class="button ghost" href="#walkthrough">See how it works</a>
+        </div>
+        <p class="note">The demo uses a made-up farm and processor. Nothing is sent anywhere.</p>
+      </div>
+      <div class="phone"><img src="img/phone-front.jpg" width="780" height="1688" alt="The cut sheet on a phone, on the front cuts step, with a ribeye photo and a running take-home estimate." /></div>
+    </div>
+  </div>
+</div>
+<main class="wrap">
+  <section class="first" id="who">
+    <div class="head"><div><div class="kicker">One cut sheet, three people helped</div><h2>Easier for your customers, your farm, and your processor.</h2></div><p class="intro">Most customers have never filled out a cut sheet. The paper form assumes they know what a chuck roast or a sirloin tip is, so the questions end up with you, and the mistakes end up at the processor.</p></div>
+    <div class="who">
+      <article class="who-card"><img src="https://images.unsplash.com/photo-1666013942642-b7b54ecafd7d?auto=format&fit=crop&q=70&w=640&h=480" width="640" height="480" loading="lazy" alt="A raw steak on a cutting board with vegetables" /><div class="who-body"><div class="num">01 / THE CUSTOMER</div><h3>Buying beef by the share feels easy</h3><ul><li>Understand what they’re buying, with a photo and a plain-English note for each choice.</li><li>Choose without feeling overwhelmed: popular cut lists fill everything in.</li><li>Know what to expect in the freezer, in pounds and cubic feet.</li><li>Finish the whole thing on their phone in a few minutes.</li></ul></div></article>
+      <article class="who-card"><img src="https://images.unsplash.com/photo-1782199483817-54eee491cbd9?auto=format&fit=crop&q=70&w=640&h=480" width="640" height="480" loading="lazy" alt="A herd of cattle grazing in a wide green field" /><div class="who-body"><div class="num">02 / THE FARMER</div><h3>Sell more shares, do less paperwork</h3><ul><li>Turn interested visitors into share buyers with one simple link.</li><li>Stop explaining the same cuts on the phone.</li><li>Every order arrives complete, in the same format, with a copy to you.</li><li class="soon-li">Coming soon: deposits and order tracking in one place.</li></ul></div></article>
+      <article class="who-card"><img src="https://images.unsplash.com/photo-1764620931673-ba46205f2e4e?auto=format&fit=crop&q=70&w=640&h=480&crop=top" width="640" height="480" loading="lazy" alt="Fresh ground beef on a butcher's scale" /><div class="who-body"><div class="num">03 / THE PROCESSOR</div><h3>Clear instructions, every time</h3><ul><li>Complete cut sheets laid out like the processor’s own form.</li><li>No illegible handwriting and no missing choices.</li><li>Fewer calls to sort out what the customer meant.</li><li>Less time fixing orders before cutting.</li></ul></div></article>
+    </div>
+  </section>
+
+  <section id="walkthrough">
+    <div class="head"><div><div class="kicker">What customers see</div><h2>Seven short steps, on any phone.</h2></div><p class="intro">Customers pick their share and steak sizes, then work through the animal section by section. A running estimate shows what they’ll take home as they go.</p></div>
+    <div class="shots">
+      <figure><div class="phone"><img src="img/phone-welcome.jpg" width="780" height="1688" loading="lazy" alt="The welcome screen: Willow Run Farm, Your beef, cut your way, over a photo of cattle in a pasture." /></div><figcaption><b>Your farm, your name</b>Customers start on a page with your farm’s name and photos, not ours.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone-choice.jpg" width="780" height="1688" loading="lazy" alt="The rib choice: Cap-off Ribeye is picked, with a ribeye photo and a one-line note." /></div><figcaption><b>See it before you choose it</b>Pick a cut and a photo and a one-line note show exactly what they’ll get.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone-done.jpg" width="780" height="1688" loading="lazy" alt="The confirmation: Cut sheet submitted, with about 195 to 210 lb of beef split into steaks, roasts, and ground." /></div><figcaption><b>Know what’s coming home</b>After they submit, customers see a take-home range by steaks, roasts, and ground, plus the freezer space to clear.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Walkthrough video: remove `hidden` and set the embed src once the video is recorded. -->
+  <section id="video" hidden>
+    <div class="head"><div><div class="kicker">2-minute walkthrough</div><h2>Watch a cut sheet from start to finish.</h2></div></div>
+    <div class="video"><iframe src="VIDEO_EMBED_URL" title="Cut sheet walkthrough" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+  </section>
+
+  <section id="how">
+    <div class="two">
+      <div>
+        <div class="kicker">How it works</div>
+        <h2>Set up around your farm.</h2>
+        <ol class="steps" style="margin-top:28px">
+          <li><div><b>We start from your processor’s form</b><span>Your shares and take-home estimates, your processor’s cut options, and your farm’s name and photos.</span></div></li>
+          <li><div><b>You share one link</b><span>Send it with the deposit confirmation, or put it on your website.</span></div></li>
+          <li><div><b>Finished sheets go to your processor</b><span>A complete cut sheet lands where you’ve set it to go, usually the processor’s inbox with a copy to you.</span></div></li>
+        </ol>
+      </div>
+      <div class="soon">
+        <div class="kicker">Coming soon</div>
+        <h2 style="font-size:32px">Share billing and tracking</h2>
+        <p>The next piece is keeping track of everything around the cut sheet, in one place.</p>
+        <ul><li>Deposits and who has reserved which share</li><li>Hanging-weight invoices worked out for you</li><li>Balances, pickups, and reminders</li></ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+  <section id="contact" class="contact-band"><div class="wrap">
+    <div class="two">
+      <div>
+        <div class="kicker">Get in touch</div>
+        <h2>Want this for your farm?</h2>
+        <p class="intro" style="margin-top:16px">Tell us a little about how you sell beef today. We’ll reply personally, usually within one business day.</p>
+        <p class="intro" style="margin-top:16px">Prefer email? <a class="email" href="mailto:eric@telmeris.com?subject=Cut%20sheet">eric@telmeris.com ↗</a></p>
+      </div>
+      <div>
+        <form class="lead-form" id="lead-form" action="https://formspree.io/f/xgakbyzb" method="POST">
+          <div class="row">
+            <label>Name<input type="text" name="name" autocomplete="name" required /></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+          </div>
+          <label>Farm or ranch<input type="text" name="business" autocomplete="organization" /></label>
+          <label>How do customers send you their cut choices today?
+            <textarea name="message" required placeholder="e.g. Paper form by mail, phone calls, a PDF they email back…"></textarea>
+          </label>
+          <input type="hidden" name="_subject" value="Cut sheet inquiry from telmeris.com" />
+          <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+          <button class="button" type="submit">Send it over ↗</button>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+        <div class="thanks" id="form-thanks" role="status" tabindex="-1" hidden>
+          <div class="kicker">Message received</div>
+          <h3>Thanks. We’ll be in touch soon.</h3>
+          <p>We’ll read what you sent and reply personally, usually within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+<footer class="wrap"><span>Built by <a href="../">Telmeris</a></span><span>Photos from Unsplash: <a href="https://unsplash.com/photos/J7gREaYh5Q0">Leo_Visions</a>, <a href="https://unsplash.com/photos/ZKv9WGWMOLk">Sergey Kotenev</a>, <a href="https://unsplash.com/photos/BgWPiTz8Bxs">Kalle Georgiev</a></span><span>© 2026 Telmeris</span></footer>
+<script>
+(function(){
+  var form=document.getElementById('lead-form'); if(!form) return;
+  var btn=form.querySelector('button'), err=document.getElementById('form-error'), thanks=document.getElementById('form-thanks');
+  function fail(){err.innerHTML='Something went wrong sending that. Please email <a href="mailto:eric@telmeris.com">eric@telmeris.com</a> instead.';err.hidden=false;btn.disabled=false;btn.textContent='Send it over ↗';}
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); err.hidden=true; btn.disabled=true; btn.textContent='Sending…';
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
+      .then(function(r){ if(!r.ok) throw 0; form.hidden=true; thanks.hidden=false; thanks.focus(); })
+      .catch(fail);
+  });
+})();
+</script></body></html>
