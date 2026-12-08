@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://telmeris.com/cutsheet/" />
   <meta property="og:site_name" content="Telmeris" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>Beef Cut Sheet for Farms — Telmeris</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,7 +32,7 @@
     .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,10,6,.86) 0%,rgba(18,10,6,.62) 48%,rgba(18,10,6,.25) 100%),linear-gradient(180deg,rgba(18,10,6,.35) 0%,rgba(18,10,6,0) 30%)}
     .hero>.wrap{position:relative}
     header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0}
-    .brand{display:flex;align-items:center;gap:11px}.brand-mark{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:Amiri,Georgia,serif;font-size:20px;flex:none}.brand-name{font-family:Amiri,Georgia,serif;font-size:21px;line-height:1.05}.brand-by{display:block;font-size:11px;letter-spacing:.08em;opacity:.75;font-weight:600}
+    .brand{display:flex;align-items:center;gap:14px}.brand-mark{width:46px;height:46px;border-radius:50%;background:#9a3a26;color:#f6efe4;display:grid;place-items:center;font-family:Amiri,Georgia,serif;font-size:28px;line-height:1;padding-top:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.brand-rule{width:1.5px;height:42px;background:#c9a877;flex:none}.brand-text{display:flex;flex-direction:column;gap:3px}.brand-name{font-family:Amiri,Georgia,serif;font-size:26px;line-height:1;color:#f6efe4}.brand-by{font-family:Amiri,Georgia,serif;font-size:12px;letter-spacing:.22em;color:#c9b89c;line-height:1}
     nav{display:flex;gap:24px;align-items:center;font-size:14px;font-weight:600}nav a{white-space:nowrap;opacity:.9}nav a:hover{opacity:1}
     .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding:56px 0 90px}
     .eyebrow,.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;margin-bottom:16px}.eyebrow{color:#f3e6d6}.kicker{color:var(--red)}
@@ -62,7 +62,7 @@
     footer{padding:24px 0 32px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:13px}footer a{text-decoration:underline;text-underline-offset:3px}
     [hidden]{display:none!important}
     @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:44px;padding:36px 0 64px}.hero .phone{width:250px}.hero-shade{background:linear-gradient(180deg,rgba(18,10,6,.55) 0%,rgba(18,10,6,.8) 55%,rgba(18,10,6,.92) 100%)}.head{display:block}.intro{margin-top:16px}.grid,.who{grid-template-columns:1fr}.shots{grid-template-columns:1fr;gap:44px}.shots figure{text-align:center}.shots figcaption{text-align:left}.two{grid-template-columns:1fr;gap:40px}}
-    @media(max-width:600px){.wrap{width:calc(100% - 36px)}header{padding:16px 0}.brand-name{font-size:18px}nav{gap:12px}nav a:not(.button){display:none}section{padding:60px 0}.row{grid-template-columns:1fr}footer{flex-direction:column}}
+    @media(max-width:600px){.wrap{width:calc(100% - 36px)}header{padding:16px 0}.brand{gap:10px}.brand-mark{width:36px;height:36px;font-size:22px}.brand-rule{display:none}.brand-name{font-size:20px}.brand-by{font-size:10px;letter-spacing:.16em}nav{gap:12px}nav a:not(.button){display:none}section{padding:60px 0}.row{grid-template-columns:1fr}footer{flex-direction:column}}
   </style>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7ddf3082aa69491ea19aec872f5da1a3"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -72,7 +72,7 @@
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
     <header>
-      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">Beef Cut Sheet<span class="brand-by">BY TELMERIS</span></span></a>
+      <a class="brand" href="./" aria-label="Beef Cut Sheet by Telmeris"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-rule" aria-hidden="true"></span><span class="brand-text"><span class="brand-name">Beef Cut Sheet</span><span class="brand-by">BY TELMERIS</span></span></a>
       <nav><a href="#how">How it works</a><a href="#contact">Contact</a><a href="https://cutsheet-demo.up.railway.app/" class="button small">Try the demo</a></nav>
     </header>
     <div class="hero-grid">
