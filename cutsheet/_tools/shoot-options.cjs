@@ -9,6 +9,6 @@ const scrollTo=(re,off)=>p.evaluate(([src,off])=>{const re=new RegExp(src,'i');c
 const next=()=>p.getByRole('button',{name:/^next/i}).last().click();
 await p.goto(url);await p.getByRole('button',{name:/start my cut sheet/i}).click();
 await p.click('text=Custom Half Share');await p.click('text=USE SAMPLE ORDER');
-await next();console.log('sizes',await p.evaluate(()=>{const e=document.querySelector('svg[aria-label^="Five raw steaks"]');if(e)window.scrollTo(0,e.getBoundingClientRect().top+scrollY-60);return !!e}));await settle();await p.screenshot({path:`${out}/phone-sizes.jpg`,quality:85});
+await next();console.log('sizes',await p.evaluate(()=>{const e=[...document.querySelectorAll('h2.subhead')].find(x=>/^Steaks$/i.test(x.textContent.trim()));if(e)window.scrollTo(0,e.getBoundingClientRect().top+scrollY-8);return !!e}));await settle();await p.screenshot({path:`${out}/phone-sizes.jpg`,quality:85});
 await next();await next();console.log('loin',await p.evaluate(()=>{const e=[...document.querySelectorAll('legend,.legend,fieldset > *')].find(x=>/^Loin$/i.test(x.textContent.trim()));if(e)window.scrollTo(0,e.getBoundingClientRect().top+scrollY-90);return !!e}));await settle();await p.screenshot({path:`${out}/phone-loin.jpg`,quality:85});
 await b.close();})().catch(e=>{console.error(e);process.exit(1)});
