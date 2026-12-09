@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="A phone-friendly cut sheet for bulk beef shares. Customers pick their cuts in plain English, and your processor gets a complete, checked cut sheet." />
+  <meta name="description" content="A guided cut sheet for farms and ranches that sell beef by the share. Customers pick their cuts on their phone and see how much beef to expect. Your processor gets a sheet in their own layout." />
   <meta name="theme-color" content="#2a1d18" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Customers pick their cuts. Your processor gets a clean cut sheet." />
-  <meta property="og:description" content="A phone-friendly cut sheet for farms that sell beef by the share. Built by Telmeris." />
+  <meta property="og:title" content="Every customer gets the beef they wanted." />
+  <meta property="og:description" content="A guided cut sheet for farms and ranches that sell beef by the share. Built by Telmeris." />
   <meta property="og:image" content="https://images.unsplash.com/photo-1782199483817-54eee491cbd9?auto=format&fit=crop&q=75&w=1200&h=630" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <title>Beef Cut Sheet for Farms — Telmeris</title>
+  <title>Beef Cut Sheet for Farms and Ranches · Telmeris</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiko:wght@400;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet" />
@@ -51,6 +51,7 @@
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px}.num{color:var(--red);font-size:11px;letter-spacing:.14em;font-weight:700}.card h3{font-size:19px;font-weight:700;margin:14px 0 8px;line-height:1.3}.card p{color:var(--muted);line-height:1.65;font-size:15px;margin:0}
     .who{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.who-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.who-card img{display:block;width:100%;height:190px;object-fit:cover;background:var(--wheat)}.who-body{padding:22px 24px 26px}.who-card h3{font-family:Amiri,Georgia,serif;font-size:24px;line-height:1.15;margin:10px 0 12px}.who-card ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}.who-card li{position:relative;padding-left:24px;color:var(--muted);font-size:15px;line-height:1.55}.who-card li:before{content:"✓";position:absolute;left:0;top:0;color:var(--red);font-weight:700}.who-card li.soon-li{color:var(--ink);font-style:italic}.who-card li.soon-li:before{content:"→"}
+    .shots figcaption .fine{display:block;margin-top:8px;font-size:12px;color:var(--muted);opacity:.85}.later{color:var(--muted);font-size:15px;line-height:1.6;margin:22px 0 0;font-style:italic}.lead-form .opt{font-weight:400;color:var(--muted)}
     .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.shots figure{margin:0}.shots .phone{width:100%;max-width:270px;box-shadow:0 20px 50px rgba(36,26,22,.22)}.shots figcaption{color:var(--muted);font-size:15px;line-height:1.6;margin:18px auto 0;max-width:270px}.shots figcaption b{display:block;color:var(--ink);font-weight:700;margin-bottom:3px}
     .video{aspect-ratio:16/9;width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--night)}.video iframe{width:100%;height:100%;border:0}
     .steps{list-style:none;padding:0;margin:0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}.steps li:before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}.steps b{display:block;font-weight:700;margin-bottom:3px}.steps span{color:var(--muted);line-height:1.6;font-size:15px}
@@ -77,9 +78,9 @@
     </header>
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">For farms that sell beef by the share</div>
-        <h1>Customers pick their cuts. Your processor gets a clean cut sheet.</h1>
-        <p class="lead">A phone-friendly cut sheet for bulk beef. Your customers choose each cut step by step, in plain English, and a complete, checked sheet goes straight to your processor. No more walking people through it on the phone.</p>
+        <div class="eyebrow">For farms and ranches that sell beef by the share</div>
+        <h1>Every customer gets the beef they wanted.</h1>
+        <p class="lead">A guided cut sheet for bulk beef. Your customers choose each cut step by step, with photos and plain-English notes, and a running estimate shows what they’ll take home and how much freezer space to clear. When they finish, your processor gets a complete sheet laid out like their own form.</p>
         <div class="actions">
           
           <a class="button" href="https://cutsheet-demo.up.railway.app/">Try the demo</a>
@@ -93,20 +94,20 @@
 </div>
 <main class="wrap">
   <section class="first" id="who">
-    <div class="head"><div><div class="kicker">One cut sheet, three people helped</div><h2>Easier for your customers, your farm, and your processor.</h2></div><p class="intro">Most customers have never filled out a cut sheet. The paper form assumes they know what a chuck roast or a sirloin tip is, so the questions end up with you, and the mistakes end up at the processor.</p></div>
+    <div class="head"><div><div class="kicker">From share to freezer.</div><h2>Less back-and-forth for everyone who touches a cut sheet.</h2></div><p class="intro">Most customers have never filled out a cut sheet. Paper forms assume they know what a chuck roast or a sirloin tip is, so the questions come to you, and blanks and guesses end up with the processor.</p></div>
     <div class="who">
-      <article class="who-card"><img src="https://images.unsplash.com/photo-1666013942642-b7b54ecafd7d?auto=format&fit=crop&q=70&w=640&h=480" width="640" height="480" loading="lazy" alt="A raw steak on a cutting board with vegetables" /><div class="who-body"><div class="num">01 / THE CUSTOMER</div><h3>Buying beef by the share feels easy</h3><ul><li>Understand what they’re buying, with a photo and a plain-English note for each choice.</li><li>Choose without feeling overwhelmed: popular cut lists fill everything in.</li><li>Know what to expect in the freezer, in pounds and cubic feet.</li><li>Finish the whole thing on their phone in a few minutes.</li></ul></div></article>
-      <article class="who-card"><img src="https://images.unsplash.com/photo-1782199483817-54eee491cbd9?auto=format&fit=crop&q=70&w=640&h=480" width="640" height="480" loading="lazy" alt="A herd of cattle grazing in a wide green field" /><div class="who-body"><div class="num">02 / THE FARMER</div><h3>Sell more shares, do less paperwork</h3><ul><li>Turn interested visitors into share buyers with one simple link.</li><li>Stop explaining the same cuts on the phone.</li><li>Every order arrives complete, in the same format, with a copy to you.</li><li class="soon-li">Coming soon: deposits and order tracking in one place.</li></ul></div></article>
-      <article class="who-card"><img src="https://images.unsplash.com/photo-1764620931673-ba46205f2e4e?auto=format&fit=crop&q=70&w=640&h=480&crop=top" width="640" height="480" loading="lazy" alt="Fresh ground beef on a butcher's scale" /><div class="who-body"><div class="num">03 / THE PROCESSOR</div><h3>Clear instructions, every time</h3><ul><li>Complete cut sheets laid out like the processor’s own form.</li><li>No illegible handwriting and no missing choices.</li><li>Fewer calls to sort out what the customer meant.</li><li>Less time fixing orders before cutting.</li></ul></div></article>
+      <article class="who-card"><img src="https://images.unsplash.com/photo-1782199483817-54eee491cbd9?auto=format&fit=crop&q=70&w=640&h=480" width="640" height="480" loading="lazy" alt="A herd of cattle grazing in a wide green field" /><div class="who-body"><div class="num">01 / THE FARM OR RANCH</div><h3>Fewer calls, fewer fixes</h3><ul><li>Stop explaining the same cuts on the phone.</li><li>Every sheet arrives filled in, in the same format, with a copy to you.</li><li>Share one link with deposit confirmations or on your website.</li></ul></div></article>
+      <article class="who-card"><img src="https://images.unsplash.com/photo-1666013942642-b7b54ecafd7d?auto=format&fit=crop&q=70&w=640&h=480" width="640" height="480" loading="lazy" alt="A raw steak on a cutting board with vegetables" /><div class="who-body"><div class="num">02 / YOUR CUSTOMER</div><h3>Buying a share feels simple</h3><ul><li>A photo and a plain-English note for each choice.</li><li>Popular cut lists fill everything in, so nobody starts from a blank page.</li><li>A running estimate of what they’ll take home, in pounds and freezer space.</li><li>Done start to finish on any phone or computer.</li></ul></div></article>
+      <article class="who-card"><img src="https://images.unsplash.com/photo-1764620931673-ba46205f2e4e?auto=format&fit=crop&q=70&w=640&h=480&crop=top" width="640" height="480" loading="lazy" alt="Fresh ground beef on a butcher's scale" /><div class="who-body"><div class="num">03 / YOUR PROCESSOR RECEIVES</div><h3>A complete sheet in their own layout</h3><ul><li>Laid out like the form they already use.</li><li>No handwriting to read and no missing choices.</li></ul></div></article>
     </div>
   </section>
 
   <section id="walkthrough">
-    <div class="head"><div><div class="kicker">What customers see</div><h2>Seven short steps, on any phone.</h2></div><p class="intro">Customers pick their share and steak sizes, then work through the animal section by section. A running estimate shows what they’ll take home as they go.</p></div>
+    <div class="head"><div><div class="kicker">What customers see</div><h2>Seven short steps, on any device.</h2></div><p class="intro">Customers pick their share and steak sizes, then go through the animal section by section. As they choose, a running estimate shows how much beef they’ll take home.</p></div>
     <div class="shots">
-      <figure><div class="phone"><img src="img/phone-welcome.jpg" width="780" height="1688" loading="lazy" alt="The welcome screen: Willow Run Farm, Your beef, cut your way, over a photo of cattle in a pasture." /></div><figcaption><b>Your farm, your name</b>Customers start on a page with your farm’s name and photos, not ours.</figcaption></figure>
-      <figure><div class="phone"><img src="img/phone-loin.jpg" width="780" height="1688" loading="lazy" alt="The loin choice: Filet, Strip is picked, with a filet photo, and sirloin steak with a grilled sirloin photo." /></div><figcaption><b>See it before you choose it</b>Pick a cut and a photo and a one-line note show exactly what they’ll get.</figcaption></figure>
-      <figure><div class="phone"><img src="img/phone-done.jpg" width="780" height="1688" loading="lazy" alt="The confirmation: Cut sheet submitted, with about 195 to 210 lb of beef split into steaks, roasts, and ground." /></div><figcaption><b>Know what’s coming home</b>After they submit, customers see a take-home range by steaks, roasts, and ground, plus the freezer space to clear.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone-welcome.jpg" width="780" height="1688" loading="lazy" alt="The welcome screen: Willow Run Farm, Your beef, cut your way, over a photo of cattle in a pasture." /></div><figcaption><b>Your farm, your name</b>Customers start on a page with your farm or ranch’s name and photos, not ours.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone-loin.jpg" width="780" height="1688" loading="lazy" alt="The loin choice: Filet, Strip is picked, with a filet photo, and sirloin steak with a grilled sirloin photo." /></div><figcaption><b>See it before you choose it</b>Pick a cut and a photo and a one-line note show what it is.</figcaption></figure>
+      <figure><div class="phone"><img src="img/phone-done.jpg" width="780" height="1688" loading="lazy" alt="The confirmation: Cut sheet submitted, with about 195 to 210 lb of beef split into steaks, roasts, and ground." /></div><figcaption><b>Know what’s coming home</b>When they’re done, customers see an estimated take-home range split into steaks, roasts, and ground, plus the freezer space to clear.<small class="fine">Estimates are ranges. Actual take-home depends on the animal and the processor.</small></figcaption></figure>
     </div>
   </section>
 
@@ -120,18 +121,15 @@
     <div class="two">
       <div>
         <div class="kicker">How it works</div>
-        <h2>Set up around your farm.</h2>
-        <ol class="steps" style="margin-top:28px">
-          <li><div><b>We start from your processor’s form</b><span>Your shares and take-home estimates, your processor’s cut options, and your farm’s name and photos.</span></div></li>
-          <li><div><b>You share one link</b><span>Send it with the deposit confirmation, or put it on your website.</span></div></li>
-          <li><div><b>Finished sheets go to your processor</b><span>A complete cut sheet lands where you’ve set it to go, usually the processor’s inbox with a copy to you.</span></div></li>
-        </ol>
+        <h2>Set up around your farm or ranch and your processor.</h2>
       </div>
-      <div class="soon">
-        <div class="kicker">Coming soon</div>
-        <h2 style="font-size:32px">Share billing and tracking</h2>
-        <p>The next piece is keeping track of everything around the cut sheet, in one place.</p>
-        <ul><li>Deposits and who has reserved which share</li><li>Hanging-weight invoices worked out for you</li><li>Balances, pickups, and reminders</li></ul>
+      <div>
+        <ol class="steps">
+          <li><div><b>We start from your processor’s form</b><span>We set up your shares, your processor’s cut options, and your take-home estimates, plus your name and photos. It works with any processor, anywhere.</span></div></li>
+          <li><div><b>You share one link</b><span>Send it with the deposit confirmation, or put it on your website.</span></div></li>
+          <li><div><b>Finished sheets go where you decide</b><span>Each cut sheet lands with your processor, usually in their inbox, with a copy to you and the customer.</span></div></li>
+        </ol>
+        <p class="later">Later: deposits, hanging-weight invoices, and pickup reminders in one place.</p>
       </div>
     </div>
   </section>
@@ -141,8 +139,8 @@
     <div class="two">
       <div>
         <div class="kicker">Get in touch</div>
-        <h2>Want this for your farm?</h2>
-        <p class="intro" style="margin-top:16px">Tell us a little about how you sell beef today. We’ll reply personally, usually within one business day.</p>
+        <h2>Want this for your farm or ranch?</h2>
+        <p class="intro" style="margin-top:16px">Tell us how your customers send their cut choices today, and which processor you use. We’ll reply personally, usually within one business day.</p>
         <p class="intro" style="margin-top:16px">Prefer email? <a class="email" href="mailto:eric@telmeris.com?subject=Cut%20sheet">eric@telmeris.com ↗</a></p>
       </div>
       <div>
@@ -152,12 +150,13 @@
             <label>Email<input type="email" name="email" autocomplete="email" required /></label>
           </div>
           <label>Farm or ranch<input type="text" name="business" autocomplete="organization" /></label>
+          <label><div>Who processes your beef? <span class="opt">(optional)</span></div><input type="text" name="processor" /></label>
           <label>How do customers send you their cut choices today?
             <textarea name="message" required placeholder="e.g. Paper form by mail, phone calls, a PDF they email back…"></textarea>
           </label>
           <input type="hidden" name="_subject" value="Cut sheet inquiry from telmeris.com" />
           <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
-          <button class="button" type="submit">Send it over ↗</button>
+          <button class="button" type="submit">Send ↗</button>
           <p class="form-error" id="form-error" role="alert" hidden></p>
         </form>
         <div class="thanks" id="form-thanks" role="status" tabindex="-1" hidden>
@@ -173,7 +172,7 @@
 (function(){
   var form=document.getElementById('lead-form'); if(!form) return;
   var btn=form.querySelector('button'), err=document.getElementById('form-error'), thanks=document.getElementById('form-thanks');
-  function fail(){err.innerHTML='Something went wrong sending that. Please email <a href="mailto:eric@telmeris.com">eric@telmeris.com</a> instead.';err.hidden=false;btn.disabled=false;btn.textContent='Send it over ↗';}
+  function fail(){err.innerHTML='Something went wrong sending that. Please email <a href="mailto:eric@telmeris.com">eric@telmeris.com</a> instead.';err.hidden=false;btn.disabled=false;btn.textContent='Send ↗';}
   form.addEventListener('submit',function(e){
     e.preventDefault(); err.hidden=true; btn.disabled=true; btn.textContent='Sending…';
     fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
