@@ -53,7 +53,7 @@
     .who{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.who-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}.who-card img{display:block;width:100%;height:190px;object-fit:cover;background:var(--wheat)}.who-body{padding:22px 24px 26px}.who-card h3{font-family:Amiri,Georgia,serif;font-size:24px;line-height:1.15;margin:10px 0 12px}.who-card ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}.who-card li{position:relative;padding-left:24px;color:var(--muted);font-size:15px;line-height:1.55}.who-card li:before{content:"✓";position:absolute;left:0;top:0;color:var(--red);font-weight:700}.who-card li.soon-li{color:var(--ink);font-style:italic}.who-card li.soon-li:before{content:"→"}
     .shots figcaption .fine{display:block;margin-top:8px;font-size:12px;color:var(--muted);opacity:.85}.later{color:var(--muted);font-size:15px;line-height:1.6;margin:22px 0 0;font-style:italic}.lead-form .opt{font-weight:400;color:var(--muted)}
     .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.shots figure{margin:0}.shots .phone{width:100%;max-width:270px;margin:0 auto;box-shadow:0 20px 50px rgba(36,26,22,.22)}.shots figcaption{color:var(--muted);font-size:15px;line-height:1.6;margin:18px auto 0;max-width:270px}.shots figcaption b{display:block;color:var(--ink);font-weight:700;margin-bottom:3px}
-    .video{aspect-ratio:16/9;width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--night)}.video iframe{width:100%;height:100%;border:0}
+    .video-two{align-items:center}.video-phone{width:min(300px,100%);justify-self:center}.video-phone video{display:block;width:100%;height:auto;border-radius:26px;background:var(--bg)}
     .steps{list-style:none;padding:0;margin:0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}.steps li:before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}.steps b{display:block;font-weight:700;margin-bottom:3px}.steps span{color:var(--muted);line-height:1.6;font-size:15px}
     .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
     .soon{border:2px dashed rgba(139,46,31,.45);border-radius:18px;padding:28px;background:var(--wheat)}.soon p{color:var(--muted);line-height:1.7;margin:12px 0 0}.soon ul{color:var(--ink);line-height:1.9;font-size:15px;margin:14px 0 0;padding-left:18px}
@@ -111,10 +111,16 @@
     </div>
   </section>
 
-  <!-- Walkthrough video: remove `hidden` and set the embed src once the video is recorded. -->
-  <section id="video" hidden>
-    <div class="head"><div><div class="kicker">2-minute walkthrough</div><h2>Watch a cut sheet from start to finish.</h2></div></div>
-    <div class="video"><iframe src="VIDEO_EMBED_URL" title="Cut sheet walkthrough" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+  <section id="video">
+    <div class="two video-two">
+      <div>
+        <div class="kicker">See it in 30 seconds</div>
+        <h2>Watch a cut sheet from start to finish.</h2>
+        <p class="intro" style="margin-top:16px">A customer picks a half share, chooses a few cuts, and submits. Then they see what’s coming home.</p>
+        <div class="actions" style="margin-top:26px"><a class="button" href="https://cutsheet-demo.up.railway.app/">Try it yourself</a></div>
+      </div>
+      <div class="phone video-phone"><video src="img/demo.mp4" poster="img/demo-poster.jpg" width="780" height="1688" muted loop playsinline preload="auto" aria-label="A silent screen recording of a customer filling out the cut sheet on a phone, from the welcome screen to the submitted confirmation."></video></div>
+    </div>
   </section>
 
   <section id="how">
@@ -180,4 +186,14 @@
       .catch(fail);
   });
 })();
-</script></body></html>
+</script>
+<script>(function(){
+  var v=document.querySelector('#video video'); if(!v) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.controls=true;return;}
+  if(!('IntersectionObserver' in window)){v.play().catch(function(){});return;}
+  // Start from the beginning just before the clip scrolls into view; pause when it leaves.
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){ if(v.paused){ v.currentTime=0; v.play().catch(function(){}); } }
+    else { v.pause(); }
+  });},{rootMargin:'300px 0px'}).observe(v);
+})();</script></body></html>
