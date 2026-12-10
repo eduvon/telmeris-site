@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hollin Farms Order Matcher – Concept Demo</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="A concept demo for matching bulk beef customer orders to animals. It lists orders by share size and organ and tail wishes, shows suggested pairings on each animal so organs are not wasted, and figures take-home pounds from side weights. Step-by-step cards and tables.">
+<style>
+  :root{
+    --bg:#f7f3ea; --card:#ffffff; --ink:#1f2a1d; --muted:#55604f;
+    --green:#2f5d3a; --green-dark:#23472c; --green-soft:#e6efe3;
+    --amber:#8a5a00; --amber-soft:#fdf1d6; --amber-line:#e2b95a;
+    --blue:#1f4e79; --blue-soft:#e4eef8;
+    --gray-soft:#eeece6; --line:#d9d3c5; --red:#8c2f2f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:20px;line-height:1.5}
+  .demo-banner{background:#3b3b3b;color:#fff;text-align:center;padding:8px 12px;font-size:17px;font-weight:600;letter-spacing:.2px}
+  header.top{background:var(--green);color:#fff;padding:18px 16px 16px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  header.top h1{margin:0;font-size:32px;line-height:1.2}
+  header.top .sub{margin:4px 0 0;font-size:20px;opacity:.95}
+  nav.steps{background:#fff;border-bottom:2px solid var(--line)}
+  nav.steps ol{list-style:none;margin:0 auto;padding:10px 12px;max-width:1120px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  nav.steps li{flex:1 1 0;min-width:0}
+  nav.steps button{width:100%;min-height:60px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;font-size:18px;font-weight:600;cursor:pointer;padding:6px 8px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:left;line-height:1.2}
+  nav.steps .lbl-short{display:none}
+  nav.steps button .num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--gray-soft);font-size:18px;flex:none}
+  nav.steps button[aria-current="step"]{background:var(--green);border-color:var(--green);color:#fff}
+  nav.steps button[aria-current="step"] .num{background:#fff;color:var(--green)}
+  main{padding:24px 0 40px}
+  section.step{display:none}
+  section.step.active{display:block}
+  h2{font-size:30px;margin:0 0 8px;line-height:1.25}
+  h3{font-size:24px;margin:0 0 8px;line-height:1.3}
+  p{margin:0 0 12px}
+  .lead{font-size:21px;color:#2c3629}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+  .totals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .tile{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .tile .big{font-size:44px;font-weight:800;line-height:1.1;color:var(--green-dark)}
+  .tile .lbl{font-size:19px;color:var(--muted);margin-top:4px}
+  .tile.warn{background:var(--amber-soft);border-color:var(--amber-line)}
+  .tile.warn .big{color:var(--amber)}
+  .notice{border-left:8px solid var(--amber-line);background:var(--amber-soft);padding:14px 16px;border-radius:10px;margin:16px 0}
+  .notice strong{color:var(--amber)}
+  .example{display:inline-block;white-space:nowrap;background:var(--blue-soft);color:var(--blue);border:1px solid #b9cfe6;border-radius:8px;padding:2px 10px;font-size:16px;font-weight:700;vertical-align:middle}
+  table{width:100%;border-collapse:collapse;font-size:19px}
+  th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--green-soft);font-size:18px;color:var(--green-dark)}
+  tfoot td{font-weight:700;background:var(--gray-soft);border-bottom:none}
+  .tag{display:inline-block;border-radius:999px;padding:2px 12px;font-size:17px;font-weight:700;white-space:nowrap}
+  .tag.no{background:#f6e3e3;color:var(--red)}
+  .tag.yes{background:var(--green-soft);color:var(--green-dark)}
+  .tag.all{background:#d8ead4;color:#1d4a27;border:2px solid #7fb07f}
+  .tag.tail-no{background:var(--gray-soft);color:#555}
+  .tag.tail-yes{background:#ece6f5;color:#4b3575}
+  .status{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+  .pill{display:flex;align-items:center;gap:10px;border-radius:12px;padding:12px 16px;font-size:20px;font-weight:700;border:2px solid}
+  .pill.good{background:var(--green-soft);border-color:#9cc29c;color:var(--green-dark)}
+  .pill.warn{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber)}
+  .pill .check{font-size:24px}
+  .animals{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:16px;align-items:start}
+  .wgrid{align-items:start}
+  .animal{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column}
+  .animal h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .animal h3 .full{font-size:17px;font-weight:700;color:var(--green-dark);background:var(--green-soft);padding:2px 10px;border-radius:999px}
+  .animal h3 .farm{font-size:17px;font-weight:700;color:var(--amber);background:var(--amber-soft);padding:2px 10px;border-radius:999px}
+  .sides{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .side{border:2px solid #c9c2b2;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .side .side-lbl{background:var(--gray-soft);font-size:16px;font-weight:700;color:var(--muted);padding:4px 8px;text-align:center;text-transform:uppercase;letter-spacing:.5px}
+  .slot{padding:10px;flex:1;display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:92px}
+  .slot + .slot{border-top:2px dashed #c9c2b2}
+  .slot .who{font-size:21px;font-weight:800}
+  .slot .share{font-size:17px;color:var(--muted);font-weight:600}
+  .slot.o-no{background:#fbefef}
+  .slot.o-yes{background:#f1f7ef}
+  .slot.o-all{background:#e3f0df}
+  .slot.farm-slot{background:repeating-linear-gradient(45deg,#fdf1d6,#fdf1d6 10px,#fbe8bf 10px,#fbe8bf 20px)}
+  .slot .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .reason{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--blue-soft);border:1px solid #b9cfe6;font-size:19px}
+  .reason strong{color:var(--blue)}
+  .reason.farm{background:var(--amber-soft);border-color:var(--amber-line)}
+  .reason.farm strong{color:var(--amber)}
+  .reason.neutral{background:var(--gray-soft);border-color:var(--line)}
+  .reason.neutral strong{color:#444}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:18px;margin:8px 0 4px}
+  .legend .sw{display:inline-block;width:22px;height:22px;border-radius:5px;border:2px solid #c9c2b2;vertical-align:middle;margin-right:6px}
+  button.big:disabled{visibility:hidden}
+  br.m-only{display:none}
+  tfoot td{text-align:left}
+  .btnrow{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+  button.big{min-height:64px;padding:12px 26px;font-size:22px;font-weight:700;border-radius:14px;border:3px solid var(--green);cursor:pointer}
+  button.primary{background:var(--green);color:#fff}
+  button.secondary{background:#fff;color:var(--green-dark)}
+  button.big:disabled{opacity:.35;cursor:default}
+  button.small{min-height:48px;padding:8px 16px;font-size:18px;font-weight:700;border-radius:10px;border:2px solid var(--green);background:#fff;color:var(--green-dark);cursor:pointer}
+  /* weights step */
+  .wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .wcard{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px}
+  .inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 10px}
+  .inputs label{display:block;font-size:18px;font-weight:700;color:var(--muted)}
+  .inputs input{width:100%;font-size:26px;font-weight:700;padding:10px 12px;border:2px solid #9a9384;border-radius:10px;margin-top:4px;color:var(--ink)}
+  .inputs .unit{font-size:18px;color:var(--muted)}
+  .calc{background:var(--gray-soft);border-radius:10px;padding:10px 12px;font-size:19px;margin-bottom:10px}
+  .calc div{display:flex;justify-content:space-between;gap:10px}
+  .calc div span:last-child{white-space:nowrap}
+  .calc div.total{font-weight:800;border-top:2px solid #c9c2b2;margin-top:4px;padding-top:4px}
+  table.pounds td.num, table.pounds th.num{text-align:right;white-space:nowrap}
+  tr.farm-row td{background:var(--amber-soft)}
+  ol.plain{padding-left:0;list-style:none;counter-reset:s;margin:0}
+  ol.plain li{counter-increment:s;position:relative;padding:14px 14px 14px 70px;background:#fff;border:2px solid var(--line);border-radius:12px;margin-bottom:12px;font-size:21px}
+  ol.plain li::before{content:counter(s);position:absolute;left:14px;top:14px;width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center}
+  .worked{background:#fff;border:2px solid var(--green);border-radius:14px;padding:18px;margin:16px 0}
+  .worked .line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:21px}
+  .worked .line:last-child{border-bottom:none;font-weight:800}
+  .worked .line span:last-child{white-space:nowrap;font-weight:700}
+  .open-q{background:#fff;border:2px dashed #9a9384;border-radius:14px;padding:16px 18px;margin:16px 0}
+  .open-q ul{margin:8px 0 0;padding-left:26px}
+  .open-q li{margin-bottom:6px}
+  footer{color:var(--muted);font-size:16px;text-align:center;padding:20px 16px 32px}
+  @media (max-width:760px){
+    body{font-size:19px}
+    header.top h1{font-size:28px}
+    h2{font-size:26px}
+    .totals{grid-template-columns:1fr;gap:10px}
+    .tile{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:12px 16px}
+    .tile .lbl{margin-top:0;order:-1;flex:1}
+    .tile .big{font-size:38px}
+    .animals,.wgrid{grid-template-columns:1fr}
+    nav.steps ol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    nav.steps button{font-size:17px;min-height:56px;justify-content:flex-start}
+    table.cust thead{display:none}
+    table.cust, table.cust tbody, table.cust tr, table.cust td, table.cust tfoot{display:block;width:100%}
+    table.cust tr{border:2px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 12px;background:#fff}
+    table.cust td{border:none;padding:4px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}
+    table.cust td::before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:17px}
+    table.cust td.cname{font-size:22px;font-weight:800;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px}
+    table.cust td.cname::before{content:""}
+    table.cust tfoot tr{background:var(--gray-soft)}
+    table.cust tfoot td::before{content:""}
+    nav.steps .lbl-long{display:none}
+    nav.steps .lbl-short{display:inline}
+    nav.steps button{justify-content:flex-start;padding:6px 12px}
+    .custcard{border:none;background:transparent;padding:0 !important}
+    .btnrow{flex-wrap:nowrap}
+    .btnrow button.big{width:100%;flex:none}
+    .btnrow button.big:disabled{display:none}
+    .worked .line{flex-direction:column;gap:2px}
+    table.cust td.empty-note{display:none}
+    br.m-only{display:inline}
+    tfoot td{text-align:center}
+    tfoot .tot .q{display:block}
+    .btnrow{flex-direction:column}
+    .worked .line span:last-child{align-self:flex-end}
+    .sides{gap:8px}
+    .slot .who{font-size:20px}
+  }
+  @media print{ nav.steps,.btnrow,.demo-banner{display:none} section.step{display:block !important} }
+</style>
+</head>
+<body>
+<div class="demo-banner">Concept demo with made-up data and example pairings</div>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Beef Order Matcher</h1>
+    <p class="sub">A concept for Hollin Farms</p>
+  </div>
+</header>
+
+<nav class="steps" aria-label="Steps">
+  <ol>
+    <li><button type="button" data-go="1"><span class="num">1</span><span class="lbl-long">Questionnaires</span><span class="lbl-short">Questionnaires</span></button></li>
+    <li><button type="button" data-go="2"><span class="num">2</span><span class="lbl-long">Suggested matching</span><span class="lbl-short">Matching</span></button></li>
+    <li><button type="button" data-go="3"><span class="num">3</span><span class="lbl-long">After slaughter</span><span class="lbl-short">After slaughter</span></button></li>
+    <li><button type="button" data-go="4"><span class="num">4</span><span class="lbl-long">How pounds are figured</span><span class="lbl-short">Pounds figured</span></button></li>
+  </ol>
+</nav>
+
+<main class="wrap">
+
+  <!-- STEP 1 -->
+  <section class="step active" id="step1" aria-labelledby="h1s">
+    <h2 id="h1s">Step 1: Customer orders</h2>
+    <p class="lead">10 customer orders have come in. The totals show how much of the group is covered by customer orders and how much remains for the farm or family to allocate.</p>
+
+    <div class="totals">
+      <div class="tile"><div class="big">4&frac14;</div><div class="lbl">animals ordered by customers</div></div>
+      <div class="tile"><div class="big">5</div><div class="lbl">whole animals to take to the processor</div></div>
+      <div class="tile warn"><div class="big">&frac34;</div><div class="lbl">animal still to fill</div></div>
+    </div>
+
+    <div class="notice">
+      <strong>Customer orders cover 4&frac14; animals.</strong> The remaining &frac34; could be allocated to the farm or family, or sold before the five animals go to the processor.
+    </div>
+
+    <div class="card custcard" style="padding:8px 12px">
+      <table class="cust">
+        <thead>
+          <tr><th>Customer</th><th>Share</th><th>Organs</th><th>Tail</th><th>Special request</th></tr>
+        </thead>
+        <tbody id="custBody"></tbody>
+        <tfoot>
+          <tr><td colspan="5"><span><span class="tot">Total ordered = <strong>4&frac14; animals</strong> <span class="q">(17 quarters)</span></span></span></td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="btnrow">
+      <span class="spacer" aria-hidden="true"></span>
+      <button type="button" class="big primary" data-go="2">Next: Suggested matching&nbsp;&rarr;</button>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" id="step2" aria-labelledby="h2s">
+    <h2 id="h2s">Step 2: Suggested matching</h2>
+    <p class="lead">Each customer is placed on an animal. Customers who don&rsquo;t want organs share an animal with customers who do, so nothing goes to waste. Two quarters on the same side are cut the same way.</p>
+
+    <div class="status">
+      <div class="pill good"><span class="check">&#10003;</span> 5 animals allocated</div>
+      <div class="pill good"><span class="check">&#10003;</span> Organs matched: 4 of 4</div>
+      <div class="pill warn">&frac34; animal: farm or family, or still to sell</div>
+    </div>
+
+    <div class="legend">
+      <span><i class="sw" style="background:#fbefef"></i>No organs</span>
+      <span><i class="sw" style="background:#f1f7ef"></i>Wants organs</span>
+      <span><i class="sw" style="background:repeating-linear-gradient(45deg,#fdf1d6,#fdf1d6 6px,#fbe8bf 6px,#fbe8bf 12px)"></i>Farm / family</span>
+    </div>
+
+    <div class="animals" id="animalCards"></div>
+
+
+    <div class="btnrow">
+      <button type="button" class="big secondary" data-go="1">&larr;&nbsp;Back</button>
+      <button type="button" class="big primary" data-go="3">Next: After slaughter&nbsp;&rarr;</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" id="step3" aria-labelledby="h3s">
+    <h2 id="h3s">Step 3: Enter side weights</h2>
+    <p class="lead">Type in the two side weights from the processor, and each customer&rsquo;s take-home pounds are figured from the matching in Step 2.</p>
+
+    <div class="wgrid" id="weightCards"></div>
+
+
+    <div class="btnrow">
+      <button type="button" class="big secondary" data-go="2">&larr;&nbsp;Back</button>
+      <button type="button" class="big primary" data-go="4">Next: How pounds are figured&nbsp;&rarr;</button>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" id="step4" aria-labelledby="h4s">
+    <h2 id="h4s">Step 4: How pounds are figured</h2>
+    <p class="lead">The same steps, written out for one animal.</p>
+
+    <ol class="plain">
+      <li><strong>Add the two side weights.</strong></li>
+      <li><strong>Multiply by 60%</strong> for take-home beef.</li>
+      <li><strong>Divide by 4</strong> to get one quarter.</li>
+      <li><strong>Multiply by each customer&rsquo;s share.</strong> Quarter &times; 1, half &times; 2, whole &times; 4.</li>
+    </ol>
+
+    <div class="worked">
+      <h3>Example: Animal 17</h3>
+      <div class="line"><span>Both sides</span><span>202 + 205 = 407 lb</span></div>
+      <div class="line"><span>Take-home at 60%</span><span>244.2 lb</span></div>
+      <div class="line"><span>One quarter (244.2 &divide; 4)</span><span>61.05 lb</span></div>
+      <div class="line"><span>Customer 1 &ndash; half (2 quarters)</span><span>122.10 lb</span></div>
+      <div class="line"><span>Customer 2 &ndash; half (2 quarters)</span><span>122.10 lb</span></div>
+    </div>
+
+    <div class="open-q">
+      <h3>What I&rsquo;d like to get right</h3>
+      <p>These are the parts I would want to understand before building a tool around the real process.</p>
+      <ul>
+        <li>How does FileMaker calculate take-home beef, and what inputs or adjustments does it use?</li>
+        <li>How does Tom pair customers and animal sides, including quarter orders?</li>
+        <li>How are organs, tails, and special requests handled, and what constraints come from the processor?</li>
+        <li>What information and format does the processor need at handoff?</li>
+      </ul>
+    </div>
+
+    <div class="btnrow">
+      <button type="button" class="big secondary" data-go="3">&larr;&nbsp;Back</button>
+      <button type="button" class="big primary" data-go="1">Start over</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>Concept demo by Telmeris &middot; Made-up customers and weights</footer>
+
+<script>
+(function(){
+  // ---- Made-up data for example order group 1226 ----
+  // organs: 'no' | 'yes' | 'all'.  Share sizes in quarters (q).
+  var customers = [
+    {id:1,  share:'Half',    q:2, organs:'no',  tail:'No',  note:''},
+    {id:2,  share:'Half',    q:2, organs:'all', tail:'Yes', note:''},
+    {id:3,  share:'Half',    q:2, organs:'yes', tail:'No',  note:''},
+    {id:4,  share:'Quarter', q:1, organs:'no',  tail:'No',  note:''},
+    {id:5,  share:'Quarter', q:1, organs:'yes', tail:'Yes', note:''},
+    {id:6,  share:'Half',    q:2, organs:'yes', tail:'Yes', note:''},
+    {id:7,  share:'Half',    q:2, organs:'yes', tail:'No',  note:''},
+    {id:8,  share:'Quarter', q:1, organs:'no',  tail:'Yes', note:'Extra ground beef, if possible'},
+    {id:9,  share:'Half',    q:2, organs:'yes', tail:'No',  note:''},
+    {id:10, share:'Half',    q:2, organs:'no',  tail:'No',  note:''}
+  ];
+  var animals = [
+    {no:17, sides:[[{c:1,q:2}],[{c:2,q:2}]], s1:202, s2:205},
+    {no:18, sides:[[{c:3,q:2}],[{c:10,q:2}]], s1:196, s2:201},
+    {no:19, sides:[[{c:6,q:2}],[{c:7,q:2}]], s1:210, s2:208},
+    {no:20, sides:[[{c:9,q:2}],[{c:4,q:1},{c:8,q:1}]], s1:189, s2:194},
+    {no:21, sides:[[{c:5,q:1},{c:'farm',q:1}],[{c:'farm',q:2}]], s1:205, s2:199}
+  ];
+  var YIELD = 0.60;
+
+  function cust(id){ for (var i=0;i<customers.length;i++) if(customers[i].id===id) return customers[i]; }
+  function organLabel(o){ return o==='no' ? 'No organs' : (o==='all' ? 'Wants all organs' : 'Wants organs'); }
+  function organTag(o){ var cls = o==='no'?'no':(o==='all'?'all':'yes'); return '<span class="tag '+cls+'">'+organLabel(o)+'</span>'; }
+  function tailTag(t){ return '<span class="tag '+(t==='Yes'?'tail-yes':'tail-no')+'">'+(t==='Yes'?'Wants tail':'No tail')+'</span>'; }
+  function fmt(n){ return n.toFixed(2); }
+  function fracQ(q){ // quarters -> fraction of an animal
+    var whole = Math.floor(q/4), r = q%4;
+    var f = ['', '&frac14;', '&frac12;', '&frac34;'][r];
+    return (whole? whole : '') + f + (whole===0 && r===0 ? '0' : '');
+  }
+
+  // ---- Step 1 table ----
+  function renderCustomers(){
+    var tb = document.getElementById('custBody'); var html='';
+    customers.forEach(function(c){
+      html += '<tr>'+
+        '<td class="cname" data-label="Customer">Customer '+c.id+'</td>'+
+        '<td data-label="Share">'+c.share+'</td>'+
+        '<td data-label="Organs">'+organTag(c.organs)+'</td>'+
+        '<td data-label="Tail">'+tailTag(c.tail)+'</td>'+
+        (c.note ? '<td data-label="Request">'+c.note+'</td>' : '<td data-label="Special request" class="empty-note">&ndash;</td>')+
+      '</tr>';
+    });
+    tb.innerHTML = html;
+  }
+
+  // ---- Step 2 animals ----
+  function slotHtml(slot){
+    if (slot.c==='farm'){
+      var label = slot.q===1 ? '&frac14; animal' : (slot.q===2 ? '&frac12; animal' : '&frac34; animal');
+      return '<div class="slot farm-slot"><div class="who">Farm / family</div><div class="share">'+label+'</div></div>';
+    }
+    var c = cust(slot.c);
+    var cls = 'o-'+(c.organs==='all'?'all':c.organs);
+    return '<div class="slot '+cls+'">'+
+      '<div class="who">Customer '+c.id+'</div>'+
+      '<div class="share">'+c.share+'</div>'+
+      '<div class="tags">'+organTag(c.organs)+tailTag(c.tail)+'</div>'+
+    '</div>';
+  }
+  function reasonFor(a){
+    if (a.no===17) return {cls:'', html:'<strong>Organ pairing:</strong> Customer 1 doesn&rsquo;t want organs. Customer 2 wants all the organs, so Customer 1&rsquo;s organs go to Customer 2.'};
+    if (a.no===18) return {cls:'', html:'<strong>Organ pairing:</strong> Customer 10 doesn&rsquo;t want organs. Customer 3 does, so Customer 10&rsquo;s organs go to Customer 3.'};
+    if (a.no===19) return {cls:'neutral', html:'<strong>No organ problem:</strong> Both customers want organs, so each keeps their own.'};
+    if (a.no===20) return {cls:'', html:'<strong>Organ pairing:</strong> Customers 4 and 8 don&rsquo;t want organs. Customer 9 does, so their organs go to Customer 9.<br><strong>Same cuts:</strong> Customers 4 and 8 share Side 2 as quarters, so they get the same cutting instructions.'};
+    if (a.no===21) return {cls:'farm', html:'<strong>&frac34; animal for the farm:</strong> Customer 5 takes &frac14;. The farm or family takes the other &frac34;, or it can still be sold, so this animal goes to the processor whole.'};
+    return {cls:'', html:''};
+  }
+  function renderAnimals(){
+    var box = document.getElementById('animalCards'); var html='';
+    animals.forEach(function(a){
+      var badge = a.no===21 ? '<span class="farm">&frac14; customer + &frac34; farm</span>' : '<span class="full">&#10003; Full</span>';
+      html += '<div class="animal"><h3><span>Animal '+a.no+'</span>'+badge+'</h3><div class="sides">';
+      a.sides.forEach(function(side, i){
+        html += '<div class="side"><div class="side-lbl">Side '+(i+1)+'</div>';
+        side.forEach(function(slot){ html += slotHtml(slot); });
+        html += '</div>';
+      });
+      var r = reasonFor(a);
+      html += '</div><div class="reason '+r.cls+'">'+r.html+'</div></div>';
+    });
+    box.innerHTML = html;
+  }
+
+  // ---- Step 3 weights ----
+  function renderWeights(){
+    var box = document.getElementById('weightCards'); var html='';
+    animals.forEach(function(a){
+      html += '<div class="wcard" data-animal="'+a.no+'">'+
+        '<h3>Animal '+a.no+'</h3>'+
+        '<div class="inputs">'+
+          '<label>Side 1 weight (lb)<input type="number" inputmode="decimal" min="0" step="1" class="s1" value="'+a.s1+'"></label>'+
+          '<label>Side 2 weight (lb)<input type="number" inputmode="decimal" min="0" step="1" class="s2" value="'+a.s2+'"></label>'+
+        '</div>'+
+        '<div class="calc"></div>'+
+        '<table class="pounds"><thead><tr><th>Goes to</th><th>Share</th><th class="num">Pounds</th></tr></thead><tbody></tbody></table>'+
+      '</div>';
+    });
+    box.innerHTML = html;
+    box.querySelectorAll('input').forEach(function(inp){ inp.addEventListener('input', function(){ updateWeights(inp.closest('.wcard')); }); });
+    box.querySelectorAll('.wcard').forEach(updateWeights);
+  }
+  function updateWeights(card){
+    var no = +card.getAttribute('data-animal');
+    var a = animals.filter(function(x){return x.no===no;})[0];
+    var s1 = parseFloat(card.querySelector('.s1').value); var s2 = parseFloat(card.querySelector('.s2').value);
+    var ok = !isNaN(s1) && !isNaN(s2);
+    var hanging = ok ? s1+s2 : 0;
+    var take = hanging * YIELD;
+    var perQ = take/4;
+    card.querySelector('.calc').innerHTML =
+      '<div><span>Both sides</span><span>'+(ok?fmt(hanging)+' lb':'&ndash;')+'</span></div>'+
+      '<div><span>Take-home (60%)</span><span>'+(ok?fmt(take)+' lb':'&ndash;')+'</span></div>'+
+      '<div class="total"><span>One quarter</span><span>'+(ok?fmt(perQ)+' lb':'&ndash;')+'</span></div>';
+    // group slots by customer
+    var order=[], agg={};
+    a.sides.forEach(function(side){ side.forEach(function(slot){
+      var key = String(slot.c);
+      if(!(key in agg)){ agg[key]=0; order.push(key);} agg[key]+=slot.q;
+    });});
+    var rows='';
+    order.forEach(function(key){
+      var q = agg[key];
+      var shareTxt = q===1?'Quarter':(q===2?'Half':(q===3?'&frac34; animal':'Whole'));
+      if (key==='farm'){
+        rows += '<tr class="farm-row"><td>Farm</td><td>'+shareTxt.replace(' animal','')+'</td><td class="num">'+(ok?fmt(perQ*q)+' lb':'&ndash;')+'</td></tr>';
+      } else {
+        var c = cust(+key);
+        var org = c.organs==='no' ? ' <span class="tag no">No organs</span>' : '';
+        rows += '<tr><td>Customer '+c.id+org+'</td><td>'+shareTxt+'</td><td class="num">'+(ok?fmt(perQ*q)+' lb':'&ndash;')+'</td></tr>';
+      }
+    });
+    card.querySelector('tbody').innerHTML = rows;
+  }
+
+  // ---- Step navigation ----
+  var current = 1;
+  function show(n, scroll){
+    current = n;
+    document.querySelectorAll('section.step').forEach(function(s){ s.classList.toggle('active', s.id==='step'+n); });
+    document.querySelectorAll('nav.steps button').forEach(function(b){
+      if (+b.getAttribute('data-go')===n) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+    });
+    if (scroll !== false) window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ show(+b.getAttribute('data-go')); });
+  });
+
+  renderCustomers();
+  renderAnimals();
+  renderWeights();
+  var h = parseInt((location.hash||'').replace('#step',''),10);
+  show(h>=1 && h<=4 ? h : 1, false);
+  // A #stepN link makes the browser jump to that section; keep the page header in view.
+  window.scrollTo(0,0);
+  window.addEventListener('load', function(){ window.scrollTo(0,0); });
+})();
+</script>
+</body>
+</html>
