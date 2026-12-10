@@ -80,6 +80,9 @@
   .slot.o-all{background:#e3f0df}
   .slot.farm-slot{background:repeating-linear-gradient(45deg,#fdf1d6,#fdf1d6 10px,#fbe8bf 10px,#fbe8bf 20px)}
   .slot .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags{display:inline-flex;flex-wrap:wrap;gap:6px}
+  .slot .cuts{font-size:15px;color:var(--muted);line-height:1.35}
+  td.cuttxt{font-size:16px;color:var(--muted);line-height:1.35;min-width:14em}
   .reason{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--blue-soft);border:1px solid #b9cfe6;font-size:19px}
   .reason strong{color:var(--blue)}
   .reason.farm{background:var(--amber-soft);border-color:var(--amber-line)}
@@ -200,11 +203,11 @@
     <div class="card custcard" style="padding:8px 12px">
       <table class="cust">
         <thead>
-          <tr><th>Customer</th><th>Share</th><th>Organs</th><th>Tail</th><th>Special request</th></tr>
+          <tr><th>Customer</th><th>Share</th><th>Organs</th><th>Tail</th><th>Cutting answers</th><th>Special request</th></tr>
         </thead>
         <tbody id="custBody"></tbody>
         <tfoot>
-          <tr><td colspan="5"><span><span class="tot">Total ordered = <strong>4&frac14; animals</strong> <span class="q">(17 quarters)</span></span></span></td></tr>
+          <tr><td colspan="6"><span><span class="tot">Total ordered = <strong>4&frac14; animals</strong> <span class="q">(17 quarters)</span></span></span></td></tr>
         </tfoot>
       </table>
     </div>
@@ -218,7 +221,7 @@
   <!-- STEP 2 -->
   <section class="step" id="step2" aria-labelledby="h2s">
     <h2 id="h2s">Step 2: Suggested matching</h2>
-    <p class="lead">Each customer is placed on an animal. Customers who don&rsquo;t want organs share an animal with customers who do, so nothing goes to waste. Two quarters on the same side are cut the same way.</p>
+    <p class="lead">Each customer is placed on an animal. Customers who don&rsquo;t want organs share an animal with customers who do, so nothing goes to waste. A quarter is only paired with another quarter that gave the same cutting answers, since the two split one side.</p>
 
     <div class="status">
       <div class="pill good"><span class="check">&#10003;</span> 5 animals allocated</div>
@@ -300,18 +303,20 @@
 <script>
 (function(){
   // ---- Made-up data for example order group 1226 ----
-  // organs: 'no' | 'yes' | 'all'.  Share sizes in quarters (q).
+  // o = organs wanted (Tom's questions 6-9). cut = answers to questions 1-5.
+  var STD = {burger:'Normal', steak:'3/4\u2033', rib:'Rib steaks', eye:'Round steaks', bottom:'Cube steaks'};
+  function cutOf(x){ var c={}; for (var k in STD) c[k]=STD[k]; for (var k2 in x) c[k2]=x[k2]; return c; }
   var customers = [
-    {id:1,  share:'Half',    q:2, organs:'no',  tail:'No',  note:''},
-    {id:2,  share:'Half',    q:2, organs:'all', tail:'Yes', note:''},
-    {id:3,  share:'Half',    q:2, organs:'yes', tail:'No',  note:''},
-    {id:4,  share:'Quarter', q:1, organs:'no',  tail:'No',  note:''},
-    {id:5,  share:'Quarter', q:1, organs:'yes', tail:'Yes', note:''},
-    {id:6,  share:'Half',    q:2, organs:'yes', tail:'Yes', note:''},
-    {id:7,  share:'Half',    q:2, organs:'yes', tail:'No',  note:''},
-    {id:8,  share:'Quarter', q:1, organs:'no',  tail:'Yes', note:'Extra ground beef, if possible'},
-    {id:9,  share:'Half',    q:2, organs:'yes', tail:'No',  note:''},
-    {id:10, share:'Half',    q:2, organs:'no',  tail:'No',  note:''}
+    {id:1,  share:'Half',    q:2, o:[],                               tail:'No',  cut:cutOf({rib:'Rib roast', bottom:'Bottom round roast'}), note:''},
+    {id:2,  share:'Half',    q:2, o:['liver','tongue','heart','kidneys'], tail:'Yes', cut:cutOf({steak:'1\u2033'}), note:''},
+    {id:3,  share:'Half',    q:2, o:['liver','tongue','heart'],       tail:'No',  cut:cutOf({burger:'Lean', eye:'Eye of round roast'}), note:''},
+    {id:4,  share:'Quarter', q:1, o:[],                               tail:'No',  cut:cutOf({}), note:''},
+    {id:5,  share:'Quarter', q:1, o:['liver','heart'],                tail:'Yes', cut:cutOf({rib:'Rib roast'}), note:''},
+    {id:6,  share:'Half',    q:2, o:['liver','heart'],                tail:'Yes', cut:cutOf({steak:'1\u2033', rib:'Rib roast'}), note:''},
+    {id:7,  share:'Half',    q:2, o:['liver','tongue','kidneys'],     tail:'No',  cut:cutOf({eye:'Eye of round roast', bottom:'Bottom round roast'}), note:''},
+    {id:8,  share:'Quarter', q:1, o:[],                               tail:'Yes', cut:cutOf({}), note:'Extra ground beef, if possible'},
+    {id:9,  share:'Half',    q:2, o:['liver','tongue','heart','kidneys'], tail:'No',  cut:cutOf({burger:'Lean'}), note:''},
+    {id:10, share:'Half',    q:2, o:['kidneys'],                      tail:'No',  cut:cutOf({steak:'1\u2033'}), note:''}
   ];
   var animals = [
     {no:17, sides:[[{c:1,q:2}],[{c:2,q:2}]], s1:202, s2:205},
@@ -323,8 +328,16 @@
   var YIELD = 0.60;
 
   function cust(id){ for (var i=0;i<customers.length;i++) if(customers[i].id===id) return customers[i]; }
-  function organLabel(o){ return o==='no' ? 'No organs' : (o==='all' ? 'Wants all organs' : 'Wants organs'); }
-  function organTag(o){ var cls = o==='no'?'no':(o==='all'?'all':'yes'); return '<span class="tag '+cls+'">'+organLabel(o)+'</span>'; }
+  var ORGANS = ['liver','tongue','heart','kidneys'];
+  function organKind(c){ return c.o.length===0 ? 'no' : (c.o.length===4 ? 'all' : 'yes'); }
+  function cap(w){ return w.charAt(0).toUpperCase()+w.slice(1); }
+  function organTag(c){
+    var k = organKind(c);
+    if (k==='no') return '<span class="tag no">No organs</span>';
+    if (k==='all') return '<span class="tag all">All organs</span>';
+    return c.o.map(function(w){ return '<span class="tag yes">'+cap(w)+'</span>'; }).join('');
+  }
+  function cutText(c){ var x=c.cut; return x.burger+' burger &middot; '+x.steak+' steaks &middot; '+x.rib+' &middot; '+x.eye+' &middot; '+x.bottom; }
   function tailTag(t){ return '<span class="tag '+(t==='Yes'?'tail-yes':'tail-no')+'">'+(t==='Yes'?'Wants tail':'No tail')+'</span>'; }
   function fmt(n){ return n.toFixed(2); }
   function fracQ(q){ // quarters -> fraction of an animal
@@ -340,8 +353,9 @@
       html += '<tr>'+
         '<td class="cname" data-label="Customer">Customer '+c.id+'</td>'+
         '<td data-label="Share">'+c.share+'</td>'+
-        '<td data-label="Organs">'+organTag(c.organs)+'</td>'+
+        '<td data-label="Organs"><span class="tags">'+organTag(c)+'</span></td>'+
         '<td data-label="Tail">'+tailTag(c.tail)+'</td>'+
+        '<td data-label="Cuts" class="cuttxt">'+cutText(c)+'</td>'+
         (c.note ? '<td data-label="Request">'+c.note+'</td>' : '<td data-label="Special request" class="empty-note">&ndash;</td>')+
       '</tr>';
     });
@@ -349,25 +363,26 @@
   }
 
   // ---- Step 2 animals ----
-  function slotHtml(slot){
+  function slotHtml(slot, paired){
     if (slot.c==='farm'){
       var label = slot.q===1 ? '&frac14; animal' : (slot.q===2 ? '&frac12; animal' : '&frac34; animal');
       return '<div class="slot farm-slot"><div class="who">Farm / family</div><div class="share">'+label+'</div></div>';
     }
     var c = cust(slot.c);
-    var cls = 'o-'+(c.organs==='all'?'all':c.organs);
+    var cls = 'o-'+organKind(c);
     return '<div class="slot '+cls+'">'+
       '<div class="who">Customer '+c.id+'</div>'+
       '<div class="share">'+c.share+'</div>'+
-      '<div class="tags">'+organTag(c.organs)+tailTag(c.tail)+'</div>'+
+      '<div class="tags">'+organTag(c)+tailTag(c.tail)+'</div>'+
+      (paired ? '<div class="cuts">'+cutText(c)+'</div>' : '')+
     '</div>';
   }
   function reasonFor(a){
-    if (a.no===17) return {cls:'', html:'<strong>Organ pairing:</strong> Customer 1 doesn&rsquo;t want organs. Customer 2 wants all the organs, so Customer 1&rsquo;s organs go to Customer 2.'};
-    if (a.no===18) return {cls:'', html:'<strong>Organ pairing:</strong> Customer 10 doesn&rsquo;t want organs. Customer 3 does, so Customer 10&rsquo;s organs go to Customer 3.'};
-    if (a.no===19) return {cls:'neutral', html:'<strong>No organ problem:</strong> Both customers want organs, so each keeps their own.'};
-    if (a.no===20) return {cls:'', html:'<strong>Organ pairing:</strong> Customers 4 and 8 don&rsquo;t want organs. Customer 9 does, so their organs go to Customer 9.<br><strong>Same cuts:</strong> Customers 4 and 8 share Side 2 as quarters, so they get the same cutting instructions.'};
-    if (a.no===21) return {cls:'farm', html:'<strong>&frac34; animal for the farm:</strong> Customer 5 takes &frac14;. The farm or family takes the other &frac34;, or it can still be sold, so this animal goes to the processor whole.'};
+    if (a.no===17) return {cls:'', html:'<strong>Organ pairing:</strong> Customer 1 doesn&rsquo;t want any organs. Customer 2 wants liver, tongue, heart and kidneys, so Customer 1&rsquo;s organs go to Customer 2.'};
+    if (a.no===18) return {cls:'', html:'<strong>Organ pairing:</strong> Customer 3 wants liver, tongue and heart. Customer 10 only wants kidneys. Every organ on this animal has one home.'};
+    if (a.no===19) return {cls:'neutral', html:'<strong>Organ split:</strong> Both want liver, so each keeps their own half. Customer 6 takes the heart, Customer 7 the tongue and kidneys.'};
+    if (a.no===20) return {cls:'', html:'<strong>Organ pairing:</strong> Customers 4 and 8 don&rsquo;t want organs. Customer 9 wants them all, so their organs go to Customer 9.<br><strong>Same cutting answers:</strong> Customers 4 and 8 answered all five cutting questions the same way, so they can split Side 2. Quarters get no tenderloin, and rib steaks or a single rib roast.'};
+    if (a.no===21) return {cls:'farm', html:'<strong>&frac34; animal for the farm:</strong> Customer 5 takes &frac14; with the liver and heart. The farm or family takes the other &frac34;, or it can still be sold, so this animal goes to the processor whole.'};
     return {cls:'', html:''};
   }
   function renderAnimals(){
@@ -377,7 +392,8 @@
       html += '<div class="animal"><h3><span>Animal '+a.no+'</span>'+badge+'</h3><div class="sides">';
       a.sides.forEach(function(side, i){
         html += '<div class="side"><div class="side-lbl">Side '+(i+1)+'</div>';
-        side.forEach(function(slot){ html += slotHtml(slot); });
+        var paired = side.length===2 && side[0].c!=='farm' && side[1].c!=='farm';
+        side.forEach(function(slot){ html += slotHtml(slot, paired); });
         html += '</div>';
       });
       var r = reasonFor(a);
@@ -430,7 +446,7 @@
         rows += '<tr class="farm-row"><td>Farm</td><td>'+shareTxt.replace(' animal','')+'</td><td class="num">'+(ok?fmt(perQ*q)+' lb':'&ndash;')+'</td></tr>';
       } else {
         var c = cust(+key);
-        var org = c.organs==='no' ? ' <span class="tag no">No organs</span>' : '';
+        var org = organKind(c)==='no' ? ' <span class="tag no">No organs</span>' : '';
         rows += '<tr><td>Customer '+c.id+org+'</td><td>'+shareTxt+'</td><td class="num">'+(ok?fmt(perQ*q)+' lb':'&ndash;')+'</td></tr>';
       }
     });
