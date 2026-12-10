@@ -1,11 +1,11 @@
 // Usage: node record-demo.cjs <demoUrl> <outDir> [--offline]
-// Records a silent ~30s phone-size click-through of the cut-sheet demo to <outDir>/demo.webm
+// Records a silent phone-size click-through to <outDir>/demo.webm (390x844; upscale to 780 wide and trim idle time with ffmpeg)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const [url,out]=process.argv.slice(2);const offline=process.argv.includes('--offline');
 (async()=>{
 const b=await chromium.launch(process.env.CHANNEL?{channel:process.env.CHANNEL}:{});
 const vp={width:390,height:844};
-const ctx=await b.newContext({viewport:vp,deviceScaleFactor:2,recordVideo:{dir:out,size:{width:780,height:1688}}});
+const ctx=await b.newContext({viewport:vp,deviceScaleFactor:2,recordVideo:{dir:out,size:vp}});
 const p=await ctx.newPage();p.setDefaultTimeout(10000);
 if(offline) await p.route(/unsplash/,r=>r.abort());
 // warm photos so they don't pop in on camera
