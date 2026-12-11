@@ -192,7 +192,7 @@
   <!-- STEP 1 -->
   <section class="step active" id="step1" aria-labelledby="h1s">
     <h2 id="h1s">Step 1: Customer orders</h2>
-    <p class="lead">11 customer orders have come in. The totals show how much of the group is covered by customer orders and how much remains for the farm or family to allocate.</p>
+    <p class="lead">12 customer orders have come in. The totals show how much of the group is covered by customer orders and how much remains for the farm or family to allocate.</p>
 
     <div class="totals">
       <div class="tile"><div class="big">4&frac14;</div><div class="lbl">animals ordered by customers</div></div>
@@ -311,19 +311,20 @@
     {id:7,  share:'Half',    q:2, o:['liver','tongue','kidneys'],     tail:'No',  cut:cutOf({eye:'Eye of round roast', bottom:'Bottom round roast'}), note:''},
     {id:8,  share:'Quarter', q:1, o:[],                               tail:'Yes', cut:cutOf({}), note:'Extra ground beef, if possible'},
     {id:9,  share:'Half',    q:2, o:['liver','tongue','heart','kidneys'], tail:'No',  cut:cutOf({burger:'Lean'}), note:''},
-    {id:10, share:'Half',    q:2, o:['kidneys'],                      tail:'No',  cut:cutOf({steak:'1\u2033'}), note:''},
-    {id:11, share:'Quarter', q:1, o:['heart'],                        tail:'No',  cut:cutOf({burger:'Lean', eye:'Eye of round roast'}), note:''}
+    {id:10, share:'Quarter', q:1, o:['kidneys'],                      tail:'No',  cut:cutOf({steak:'1\u2033'}), note:''},
+    {id:11, share:'Quarter', q:1, o:['heart'],                        tail:'No',  cut:cutOf({burger:'Lean', eye:'Eye of round roast'}), note:''},
+    {id:12, share:'Quarter', q:1, o:[],                               tail:'Yes', cut:cutOf({steak:'1\u2033'}), note:''}
   ];
   var animals = [
     {no:17, sides:[[{c:1,q:2}],[{c:2,q:2}]], s1:202, s2:205},
-    {no:18, sides:[[{c:3,q:1},{c:11,q:1}],[{c:10,q:2}]], s1:196, s2:201},
+    {no:18, sides:[[{c:3,q:1},{c:11,q:1}],[{c:10,q:1},{c:12,q:1}]], s1:196, s2:201},
     {no:19, sides:[[{c:6,q:2}],[{c:7,q:2}]], s1:210, s2:208},
     {no:20, sides:[[{c:9,q:2}],[{c:4,q:1},{c:8,q:1}]], s1:189, s2:194},
     {no:21, sides:[[{c:5,q:1},{c:'farm',q:1}],[{c:'farm',q:2}]], s1:205, s2:199}
   ];
   var YIELD = 0.60;
 
-  var NAMES = {1:'Anderson',2:'Brooks',3:'Carter',4:'Dawson',5:'Ellis',6:'Foster',7:'Grant',8:'Hayes',9:'Irving',10:'Jensen',11:'Keller'};
+  var NAMES = {1:'Anderson',2:'Brooks',3:'Carter',4:'Dawson',5:'Ellis',6:'Foster',7:'Grant',8:'Hayes',9:'Irving',10:'Jensen',11:'Keller',12:'Lambert'};
   function nm(c){ return NAMES[c.id]; }
   function steer(no){ return 'Steer '+(no-16); }
   function cust(id){ for (var i=0;i<customers.length;i++) if(customers[i].id===id) return customers[i]; }
@@ -378,7 +379,7 @@
   }
   function reasonFor(a){
     if (a.no===17) return {cls:'', html:'<strong>Organ pairing:</strong> Anderson doesn&rsquo;t want any organs. Brooks wants liver, tongue, heart and kidneys, so Anderson&rsquo;s organs go to Brooks.'};
-    if (a.no===18) return {cls:'', html:'<strong>Organ pairing:</strong> Carter takes the liver and tongue, Keller the heart, and Jensen the kidneys. Every organ on this steer has one home.<br><strong>Same cutting answers:</strong> Carter and Keller gave the same answers to all five cutting questions, so they split Side 1.'};
+    if (a.no===18) return {cls:'', html:'<strong>Organ pairing:</strong> Carter takes the liver and tongue, Keller the heart, and Jensen the kidneys. Lambert doesn&rsquo;t want organs. Every organ on this steer has one home.<br><strong>Same cutting answers:</strong> Carter and Keller gave matching answers, so they split Side 1. Jensen and Lambert match too, so they split Side 2.'};
     if (a.no===19) return {cls:'neutral', html:'<strong>Organ split:</strong> Both want liver, so each keeps their own half. Foster takes the heart, Grant the tongue and kidneys.'};
     if (a.no===20) return {cls:'', html:'<strong>Organ pairing:</strong> Dawson and Hayes don&rsquo;t want organs. Irving wants them all, so their organs go to Irving.<br><strong>Same cutting answers:</strong> Dawson and Hayes answered all five cutting questions the same way, so they can split Side 2. Quarters get no tenderloin, and rib steaks or a single rib roast.'};
     if (a.no===21) return {cls:'farm', html:'<strong>&frac34; animal for the farm:</strong> Ellis takes &frac14; with the liver and heart. The farm or family takes the other &frac34;, or it can still be sold, so this steer goes to the processor whole.'};
