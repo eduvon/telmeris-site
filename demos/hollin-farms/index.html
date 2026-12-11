@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hollin Farms Order Matcher – Concept Demo</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="A concept demo for matching bulk beef customer orders to animals. It lists orders by share size and organ and tail wishes, shows suggested pairings on each animal so organs are not wasted, and figures take-home pounds from side weights. Step-by-step cards and tables.">
+<meta name="claude:search" content="A concept demo for matching bulk beef customer orders to steers. It lists orders by share size and organ and tail wishes, shows suggested pairings on each steer so organs are not wasted, and figures take-home pounds from side weights. Step-by-step cards and tables.">
 <style>
   :root{
     --bg:#f7f3ea; --card:#ffffff; --ink:#1f2a1d; --muted:#55604f;
@@ -195,13 +195,13 @@
     <p class="lead">12 customer orders have come in. The totals show how much of the group is covered by customer orders and how much remains for the farm or family to allocate.</p>
 
     <div class="totals">
-      <div class="tile"><div class="big">4&frac14;</div><div class="lbl">animals ordered by customers</div></div>
-      <div class="tile"><div class="big">5</div><div class="lbl">whole animals to take to the processor</div></div>
-      <div class="tile warn"><div class="big">&frac34;</div><div class="lbl">animal still to fill</div></div>
+      <div class="tile"><div class="big">4&frac14;</div><div class="lbl">steers ordered by customers</div></div>
+      <div class="tile"><div class="big">5</div><div class="lbl">whole steers to take to the processor</div></div>
+      <div class="tile warn"><div class="big">&frac34;</div><div class="lbl">steer still to fill</div></div>
     </div>
 
     <div class="notice">
-      <strong>Customer orders cover 4&frac14; animals.</strong> The remaining &frac34; could be allocated to the farm or family, or sold before the five animals go to the processor.
+      <strong>Customer orders cover 4&frac14; steers.</strong> The remaining &frac34; could be allocated to the farm or family, or sold before the five steers go to the processor.
     </div>
 
     <div class="card custcard" style="padding:8px 12px">
@@ -211,7 +211,7 @@
         </thead>
         <tbody id="custBody"></tbody>
         <tfoot>
-          <tr><td colspan="6"><span><span class="tot">Total ordered = <strong>4&frac14; animals</strong> <span class="q">(17 quarters)</span></span></span></td></tr>
+          <tr><td colspan="6"><span><span class="tot">Total ordered = <strong>4&frac14; steers</strong> <span class="q">(17 quarters)</span></span></span></td></tr>
         </tfoot>
       </table>
     </div>
@@ -225,12 +225,12 @@
   <!-- STEP 2 -->
   <section class="step" id="step2" aria-labelledby="h2s">
     <h2 id="h2s">Step 2: Suggested matching</h2>
-    <p class="lead">Each customer is placed on an animal. Customers who don&rsquo;t want organs share an animal with customers who do, so nothing goes to waste. A quarter is only paired with another quarter that gave the same cutting answers, since the two split one side.</p>
+    <p class="lead">Each customer is placed on a steer. Customers who don&rsquo;t want organs share a steer with customers who do, so nothing goes to waste. A quarter is only paired with another quarter that gave the same cutting answers, since the two split one side.</p>
 
     <div class="status">
-      <div class="pill good"><span class="check">&#10003;</span> 5 animals allocated</div>
+      <div class="pill good"><span class="check">&#10003;</span> 5 steers allocated</div>
       <div class="pill good"><span class="check">&#10003;</span> Organs matched: 4 of 4</div>
-      <div class="pill warn">&frac34; animal: farm or family, or still to sell</div>
+      <div class="pill warn">&frac34; steer: farm or family, or still to sell</div>
     </div>
 
     <div class="legend">
@@ -279,7 +279,7 @@
       <p>These are the parts I would want to understand before building a tool around the real process.</p>
       <ul>
         <li>How does FileMaker calculate take-home beef, and what inputs or adjustments does it use?</li>
-        <li>How do you pair customers and animal sides, including quarter orders?</li>
+        <li>How do you pair customers and steer sides, including quarter orders?</li>
         <li>How are organs, tails, and special requests handled, and what constraints come from the processor?</li>
         <li>What information and format does the processor need at handoff?</li>
       </ul>
@@ -365,7 +365,7 @@
   // ---- Step 2 animals ----
   function slotHtml(slot, paired){
     if (slot.c==='farm'){
-      var label = slot.q===1 ? '&frac14; animal' : (slot.q===2 ? '&frac12; animal' : '&frac34; animal');
+      var label = slot.q===1 ? '&frac14; steer' : (slot.q===2 ? '&frac12; steer' : '&frac34; steer');
       return '<div class="slot farm-slot"><div class="who">Farm / family</div><div class="share">'+label+'</div></div>';
     }
     var c = cust(slot.c);
@@ -382,7 +382,7 @@
     if (a.no===18) return {cls:'', html:'<strong>Organ pairing:</strong> Carter takes the liver and tongue, Keller the heart, and Jensen the kidneys. Lambert doesn&rsquo;t want organs. Every organ on this steer has one home.<br><strong>Same cutting answers:</strong> Carter and Keller gave matching answers, so they split Side 1. Jensen and Lambert match too, so they split Side 2.'};
     if (a.no===19) return {cls:'neutral', html:'<strong>Organ split:</strong> Both want liver, so each keeps their own half. Foster takes the heart, Grant the tongue and kidneys.'};
     if (a.no===20) return {cls:'', html:'<strong>Organ pairing:</strong> Dawson and Hayes don&rsquo;t want organs. Irving wants them all, so their organs go to Irving.<br><strong>Same cutting answers:</strong> Dawson and Hayes answered all five cutting questions the same way, so they can split Side 2. Quarters get no tenderloin, and rib steaks or a single rib roast.'};
-    if (a.no===21) return {cls:'farm', html:'<strong>&frac34; animal for the farm:</strong> Ellis takes &frac14; with the liver and heart. The farm or family takes the other &frac34;, or it can still be sold, so this steer goes to the processor whole.'};
+    if (a.no===21) return {cls:'farm', html:'<strong>&frac34; steer for the farm:</strong> Ellis takes &frac14; with the liver and heart. The farm or family takes the other &frac34;, or it can still be sold, so this steer goes to the processor whole.'};
     return {cls:'', html:''};
   }
   function renderAnimals(){
@@ -441,9 +441,9 @@
     var rows='';
     order.forEach(function(key){
       var q = agg[key];
-      var shareTxt = q===1?'Quarter':(q===2?'Half':(q===3?'&frac34; animal':'Whole'));
+      var shareTxt = q===1?'Quarter':(q===2?'Half':(q===3?'&frac34; steer':'Whole'));
       if (key==='farm'){
-        rows += '<tr class="farm-row"><td>Farm</td><td>'+shareTxt.replace(' animal','')+'</td><td class="num">'+(ok?fmt(perQ*q)+' lb':'&ndash;')+'</td></tr>';
+        rows += '<tr class="farm-row"><td>Farm</td><td>'+shareTxt.replace(' steer','')+'</td><td class="num">'+(ok?fmt(perQ*q)+' lb':'&ndash;')+'</td></tr>';
       } else {
         var c = cust(+key);
         var org = organKind(c)==='no' ? ' <span class="tag no">No organs</span>' : '';
