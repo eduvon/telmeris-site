@@ -120,6 +120,10 @@
   .worked .line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:21px}
   .worked .line:last-child{border-bottom:none;font-weight:800}
   .worked .line span:last-child{white-space:nowrap;font-weight:700}
+  details.how{background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 18px;margin:20px 0 16px}
+  details.how summary{cursor:pointer;font-size:21px;font-weight:700;color:var(--green-dark);padding:12px 0;min-height:44px}
+  details.how[open]{padding-bottom:16px}
+  details.how .worked{margin-bottom:0}
   .open-q{background:#fff;border:2px dashed #9a9384;border-radius:14px;padding:16px 18px;margin:16px 0}
   .open-q ul{margin:8px 0 0;padding-left:26px}
   .open-q li{margin-bottom:6px}
@@ -133,7 +137,7 @@
     .tile .lbl{margin-top:0;order:-1;flex:1}
     .tile .big{font-size:38px}
     .animals,.wgrid{grid-template-columns:1fr}
-    nav.steps ol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    nav.steps ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     nav.steps button{font-size:17px;min-height:56px;justify-content:flex-start}
     table.cust thead{display:none}
     table.cust, table.cust tbody, table.cust tr, table.cust td, table.cust tfoot{display:block;width:100%}
@@ -161,7 +165,8 @@
     .sides{gap:8px}
     .slot .who{font-size:20px}
   }
-  @media print{ nav.steps,.btnrow,.demo-banner{display:none} section.step{display:block !important} }
+  @media print{ nav.steps,.btnrow,.demo-banner{display:none} section.step{display:block !important} details.how>*{display:block} }
+  @media (max-width:520px){ nav.steps ol{padding:8px} nav.steps button{justify-content:center !important;padding:6px 4px !important;gap:6px;font-size:16px} nav.steps button .num{width:26px;height:26px;font-size:16px} }
 </style>
 </head>
 <body>
@@ -176,10 +181,9 @@
 
 <nav class="steps" aria-label="Steps">
   <ol>
-    <li><button type="button" data-go="1"><span class="num">1</span><span class="lbl-long">Questionnaires</span><span class="lbl-short">Questionnaires</span></button></li>
+    <li><button type="button" data-go="1"><span class="num">1</span><span class="lbl-long">Questionnaires</span><span class="lbl-short">Orders</span></button></li>
     <li><button type="button" data-go="2"><span class="num">2</span><span class="lbl-long">Suggested matching</span><span class="lbl-short">Matching</span></button></li>
-    <li><button type="button" data-go="3"><span class="num">3</span><span class="lbl-long">After slaughter</span><span class="lbl-short">After slaughter</span></button></li>
-    <li><button type="button" data-go="4"><span class="num">4</span><span class="lbl-long">How pounds are figured</span><span class="lbl-short">Pounds figured</span></button></li>
+    <li><button type="button" data-go="3"><span class="num">3</span><span class="lbl-long">After slaughter</span><span class="lbl-short">Weights</span></button></li>
   </ol>
 </nav>
 
@@ -252,24 +256,14 @@
     <div class="wgrid" id="weightCards"></div>
 
 
-    <div class="btnrow">
-      <button type="button" class="big secondary" data-go="2">&larr;&nbsp;Back</button>
-      <button type="button" class="big primary" data-go="4">Next: How pounds are figured&nbsp;&rarr;</button>
-    </div>
-  </section>
-
-  <!-- STEP 4 -->
-  <section class="step" id="step4" aria-labelledby="h4s">
-    <h2 id="h4s">Step 4: How pounds are figured</h2>
-    <p class="lead">The same steps, written out for one animal.</p>
-
+    <details class="how">
+      <summary>How pounds are figured</summary>
     <ol class="plain">
       <li><strong>Add the two side weights.</strong></li>
       <li><strong>Multiply by 60%</strong> for take-home beef.</li>
       <li><strong>Divide by 4</strong> to get one quarter.</li>
       <li><strong>Multiply by each customer&rsquo;s share.</strong> Quarter &times; 1, half &times; 2, whole &times; 4.</li>
     </ol>
-
     <div class="worked">
       <h3>Example: Steer 1</h3>
       <div class="line"><span>Both sides</span><span>202 + 205 = 407 lb</span></div>
@@ -278,6 +272,7 @@
       <div class="line"><span>Anderson &ndash; half (2 quarters)</span><span>122.10 lb</span></div>
       <div class="line"><span>Brooks &ndash; half (2 quarters)</span><span>122.10 lb</span></div>
     </div>
+    </details>
 
     <div class="open-q">
       <h3>What I&rsquo;d like to get right</h3>
@@ -291,7 +286,7 @@
     </div>
 
     <div class="btnrow">
-      <button type="button" class="big secondary" data-go="3">&larr;&nbsp;Back</button>
+      <button type="button" class="big secondary" data-go="2">&larr;&nbsp;Back</button>
       <button type="button" class="big primary" data-go="1">Start over</button>
     </div>
   </section>
