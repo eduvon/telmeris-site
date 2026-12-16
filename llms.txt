@@ -1,0 +1,17 @@
+# Telmeris
+
+> Telmeris builds focused AI and automation tools that fit into your existing workflows so your team spends less time on busywork. Telmeris also offers AI Agent Readiness for local businesses and forward-deployed engineering for technology platforms.
+
+Contact: eric@telmeris.com
+
+## Pages
+
+- [Telmeris home](https://telmeris.com/): What Telmeris does, how we work (Assess, Build, Adopt, Measure), and a contact form.
+- [AI Agent Readiness](https://telmeris.com/ai-agent-ready/): Make your existing website ready for AI agents, with an AI chat assistant, structured data, and an llms.txt file.
+- [Technology partners](https://telmeris.com/partners/): Forward-deployed engineering for technology platforms.
+- [Beef cut sheet](https://telmeris.com/cutsheet/): A guided cut sheet for farms and ranches that sell beef by the share.
+- [Blog](https://telmeris.com/blog/): Ideas and perspectives on thoughtful software, AI, and better ways of working.
+
+## Optional
+
+- [The Real Value of AI Is in Rethinking How We Work](https://telmeris.com/blog/real-value-of-ai/): Blog article on rethinking workflows around AI.
