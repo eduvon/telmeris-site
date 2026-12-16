@@ -15,3 +15,4 @@ Contact: eric@telmeris.com
 ## Optional
 
 - [The Real Value of AI Is in Rethinking How We Work](https://telmeris.com/blog/real-value-of-ai/): Blog article on rethinking workflows around AI.
+- [Can AI Agents Find and Understand Your Business?](https://telmeris.com/blog/ai-agent-ready-website/): Blog article on making your existing website easier for AI agents to read and understand.
