@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Why it helps to make your existing website easy for AI tools and agents to read, and a few practical ways to do it without a rebuild." />
+  <meta name="theme-color" content="#090b14" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>Can AI Agents Find and Understand Your Business? — Telmeris</title>
+  <style>
+    :root{--bg:#090b14;--panel:#111522;--text:#f3f1fa;--muted:#a7a8b9;--soft:#d0cde0;--line:rgba(255,255,255,.12);--lav:#b6a0ff;--warm:#e7c6a0;--max:1120px}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--warm);outline-offset:4px;border-radius:4px}.wrap{width:min(var(--max),calc(100% - 48px));margin:0 auto}header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:25px 0;min-width:0}.brand{display:flex;align-items:center;gap:12px;letter-spacing:.12em;font-weight:650;font-size:15px;min-width:0;flex-shrink:1}.brand>span{white-space:nowrap}.mark{width:38px;height:38px;display:block;flex:none}nav{display:flex;gap:28px;align-items:center;color:var(--muted);font-size:13px;flex-shrink:0}nav a{white-space:nowrap}nav a:hover{color:var(--text)}.nav-cta{color:#21183a;background:var(--lav);border:1px solid var(--lav);border-radius:999px;padding:10px 16px;font-weight:650;white-space:nowrap;flex-shrink:0}.article{max-width:790px;margin:35px auto 90px;padding-top:54px;border-top:1px solid var(--line)}.chart-figure{width:min(calc(100vw - 48px),1000px);margin:34px 0 42px 50%;transform:translateX(-50%)}.chart-crop{aspect-ratio:2250/1903;overflow:hidden;border:1px solid var(--line);border-radius:16px}.chart-crop img{display:block;width:100%;height:auto;transform:translateY(-11.82%)}.chart-figure figcaption{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.6;text-align:right}.meta,.kicker{color:var(--lav);text-transform:uppercase;letter-spacing:.18em;font-size:10px;font-weight:700}.meta{color:var(--warm);margin-bottom:20px}h1{font-size:clamp(42px,6.7vw,72px);line-height:1.04;letter-spacing:-.06em;font-weight:560;margin:0} .dek{font-size:clamp(18px,2.2vw,21px);color:var(--soft);line-height:1.7;margin:25px 0 46px}.prose{font-size:17px;line-height:1.85;color:var(--soft)}.prose h2{font-size:29px;line-height:1.2;letter-spacing:-.035em;color:var(--text);font-weight:550;margin:48px 0 15px}.prose p{margin:0 0 22px}.prose strong{color:var(--text);font-weight:600}.callout{margin:34px 0;padding:22px 24px;border-left:2px solid var(--lav);background:var(--panel);color:var(--soft);line-height:1.75}.back{display:inline-block;color:var(--lav);font-size:13px;font-weight:600;margin-top:26px}footer{padding:26px 0 34px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
+    @media(max-width:600px){.wrap{width:min(var(--max),calc(100% - 36px))}header{padding:18px 0;gap:12px}.brand{font-size:13px}.mark{width:33px;height:33px}nav{gap:10px;font-size:11px}.nav-cta{padding:8px 12px;font-size:10px}nav a:not(.nav-cta){display:none}.article{margin:25px auto 65px;padding-top:40px}.chart-figure{width:calc(100vw - 36px);margin:28px 0 34px 50%}.chart-crop{border-radius:11px}.chart-figure figcaption{font-size:11px}.dek{margin-bottom:34px}.prose{font-size:16px}footer{flex-direction:column}}
+  </style>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7ddf3082aa69491ea19aec872f5da1a3"}'></script><!-- End Cloudflare Web Analytics -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Telmeris",
+    "url": "https://telmeris.com/",
+    "email": "eric@telmeris.com",
+    "logo": "https://telmeris.com/apple-touch-icon.png",
+    "description": "Telmeris builds focused AI and automation tools that fit into your existing workflows so your team spends less time on busywork."
+  }
+  </script>
+</head>
+<body><div class="wrap">
+<header>
+  <a class="brand" href="../../" aria-label="Telmeris home">
+    <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="24" r="17" stroke="#B6A0FF" stroke-width="1.2" opacity=".65"/>
+      <path d="M13 29.5C18.2 15.4 31.2 12.4 35.8 18.1C40.4 23.8 29.6 34.8 19.4 34.4C14.8 34.2 11.4 31.8 13 29.5Z" stroke="#E7C6A0" stroke-width="1.2"/>
+      <circle cx="24" cy="24" r="3.2" fill="#B6A0FF"/>
+      <path d="M38 8.5V13M35.5 11H40.5" stroke="#E7C6A0" stroke-width="1.1" stroke-linecap="round"/>
+    </svg>
+    <span>TELMERIS</span>
+  </a>
+  <nav><a href="../../">Home</a><a href="../">Blog</a><a href="../../partners/">Partners</a><a href="/#contact" class="nav-cta">Talk about a workflow</a></nav>
+</header>
+<main class="article">
+  <div class="meta">AI &amp; local business&nbsp; · &nbsp;5 min read</div>
+  <h1>Can AI Agents Find and Understand Your Business?</h1>
+  <p class="dek">More people are asking AI tools to find local businesses and answer everyday questions. A few clear changes can help those tools read your existing site correctly.</p>
+  <div class="prose">
+    <p>Many people still find a local business through a search engine. But more and more, people ask an AI tool instead, like ChatGPT, Gemini, or Perplexity, or let a phone assistant look something up.</p>
+    <p>The questions are often simple. Is this shop open on Sunday? Who nearby can fix a water heater? To answer, these tools often read websites, including yours. If the answer is easy to find on your pages, there is a better chance it gets passed along correctly.</p>
+    <h2>Why a good-looking site can still be hard to read</h2>
+    <p>A website can look great to a person and still be confusing to a machine. Your hours might be part of a photo of the storefront. Your menu might be a scanned PDF. Your phone number might be buried in a footer image.</p>
+    <p>An AI tool mostly works with the text it can pull from the page. If the important details are not in plain text, it may guess, rely on older or secondhand information, or simply point the person somewhere else. It’s hard to say how often that happens, but it’s easy to check for.</p>
+    <h2>Start with the basics, in plain text</h2>
+    <p>Make sure your key facts are written out as real text on your site: what you do, where you are, when you are open, and how to reach you. Then check that they are accurate and the same everywhere. Clear, consistent basics help people, search engines, and AI tools alike.</p>
+    <h2>Add structured data</h2>
+    <p>Structured data is a small block of code, usually written in a shared vocabulary called schema.org, that labels your information so machines can read it directly. Instead of hoping a tool figures out which line is your address, you tell it plainly: this is the business name, these are the hours, this is the phone number. Visitors never see it, and it doesn’t change how your site looks.</p>
+    <h2>Consider an llms.txt file</h2>
+    <p>llms.txt is a proposed convention: a plain text file at the top level of your site that gives a short, clean overview of your business and links to your key pages. To be honest about it, it is not an official standard, and not every AI tool reads it. Think of it as a tidy summary that some tools may use, not a guarantee. It is still inexpensive to add.</p>
+    <div class="callout">You don’t need to rebuild your website. Most of this work happens on the site you already have.</div>
+    <h2>Test it by asking</h2>
+    <p>The most practical check is to ask the AI tools yourself. Try a few real questions a customer might ask, such as “What are the hours for [your business]?” or “Does [your business] offer [a service]?” See whether the answers are correct, out of date, or missing. If something comes back wrong, check whether that fact is easy to find in plain text on your site.</p>
+    <h2>A small, practical step</h2>
+    <p>Making your site easier for AI agents to read is mostly about making sure the information you already share is clear, accurate, and easy to find, for people and for the tools they use.</p>
+    <p>If you’d like a hand looking at your own site, here’s a bit more about how we approach <a href="/ai-agent-ready/" style="color:var(--lav);text-decoration:underline;text-underline-offset:3px">AI Agent Readiness</a>.</p>
+  </div>
+  <a class="back" href="../">← Back to the Telmeris blog</a>
+</main>
+<footer><a href="../../">← Telmeris home</a><span>© 2026 Telmeris · telmeris.com</span><a href="mailto:eric@telmeris.com">eric@telmeris.com</a></footer>
+</div></body></html>
