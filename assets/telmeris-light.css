@@ -64,6 +64,7 @@ section{padding:76px 0}
 main > section + section{border-top:1px solid var(--rule)}
 .section-head,.head{display:flex;justify-content:space-between;gap:48px;align-items:flex-end;margin-bottom:40px}
 .head{display:block}
+.head .intro{margin-top:18px}
 h2{font-size:clamp(32px,4vw,50px);line-height:1.08;letter-spacing:-1.2px;margin:0;max-width:680px}
 .section-intro,.intro{color:var(--muted);max-width:445px;line-height:1.7;margin:0;font-size:16px}
 
