@@ -9,11 +9,15 @@
   var topics = [
     {
       id: 'about', label: 'What does Telmeris do?',
-      a: 'Telmeris builds focused AI and automation tools that fit into your existing workflows so your team spends less time on busywork. We work alongside your team, learn how the work actually gets done, and build and improve the software, automation, and AI around it.'
+      a: 'Telmeris builds focused AI and automation tools that fit into your existing workflows so your team spends less time on busywork. We also build custom software, websites, and mobile applications, and offer consulting on development and architecture.'
     },
     {
       id: 'agent', label: 'What is AI Agent Readiness?',
       a: 'AI Agent Readiness makes your existing website ready for AI agents. Telmeris adds an AI chat assistant trained on your existing content and structures the information (structured data plus a simple llms.txt file) so agents and people can find accurate answers and connect with you, without rebuilding your website. It includes testing with real-style questions and a short handoff. <a href="/ai-agent-ready/">See AI Agent Readiness →</a>'
+    },
+    {
+      id: 'services', label: 'What services do you offer?',
+      a: 'AI and automation for workflows (including <a href="/ai-agent-ready/">AI Agent Readiness</a>), custom software, websites, mobile applications, and consulting on development and architecture. <a href="/#services">See our services →</a>'
     },
     {
       id: 'how', label: 'How do you work?',
@@ -42,25 +46,25 @@
   ];
 
   var css = ''
-    + '.tcd-launcher{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--lav,#b6a0ff);background:var(--lav,#b6a0ff);color:#21183a;border-radius:999px;padding:12px 18px;font:650 13px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45)}'
-    + '.tcd-launcher:hover{background:#c7b8ff}'
-    + '.tcd-launcher:focus-visible,.tcd-panel button:focus-visible,.tcd-panel a:focus-visible{outline:2px solid var(--warm,#e7c6a0);outline-offset:3px}'
-    + '.tcd-panel{position:fixed;right:20px;bottom:76px;z-index:51;width:min(370px,calc(100vw - 32px));max-height:min(600px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--panel,#111522);color:var(--text,#f3f1fa);border:1px solid rgba(182,160,255,.32);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.55);overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}'
+    + '.tcd-launcher{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-flex;align-items:center;gap:9px;border:1px solid #e8bd63;background:linear-gradient(110deg,#f2d28b,#e8bd63);color:#171a35;border-radius:999px;padding:12px 18px;font:700 13px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(23,26,59,.16)}'
+    + '.tcd-launcher:hover{background:linear-gradient(110deg,#f5da9e,#eec772)}'
+    + '.tcd-launcher:focus-visible,.tcd-panel button:focus-visible,.tcd-panel a:focus-visible{outline:2px solid #674080;outline-offset:3px}'
+    + '.tcd-panel{position:fixed;right:20px;bottom:76px;z-index:51;width:min(370px,calc(100vw - 32px));max-height:min(600px,calc(100vh - 110px));display:flex;flex-direction:column;background:#ffffff;color:#171a3b;border:1px solid #ded8df;border-radius:18px;box-shadow:0 20px 50px rgba(23,26,59,.16);overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}'
     + '.tcd-panel[hidden],.tcd-launcher[hidden]{display:none!important}'
-    + '.tcd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line,rgba(255,255,255,.12))}'
-    + '.tcd-title{font-size:14px;font-weight:650;margin:0}'
-    + '.tcd-close{background:none;border:0;color:var(--muted,#a7a8b9);font-size:22px;line-height:1;cursor:pointer;padding:4px 6px;border-radius:8px}.tcd-close:hover{color:var(--text,#f3f1fa)}'
+    + '.tcd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid #ded8df;background:#fbf9f6}'
+    + '.tcd-title{font-family:Georgia,"Times New Roman",serif;font-size:17px;font-weight:400;margin:0;color:#171a3b}'
+    + '.tcd-close{background:none;border:0;color:#5b5872;font-size:22px;line-height:1;cursor:pointer;padding:4px 6px;border-radius:8px}.tcd-close:hover{color:#171a3b}'
     + '.tcd-body{flex:1;overflow-y:auto;padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}'
-    + '.tcd-answer{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line,rgba(255,255,255,.12));color:var(--soft,#d0cde0);font-size:13.5px;line-height:1.55}'
+    + '.tcd-answer{padding:12px 14px;border-radius:14px;background:#f1edf6;border:1px solid #e9e1f0;color:#292b4b;font-size:13.5px;line-height:1.55}'
     + '.tcd-answer[hidden]{display:none!important}'
-    + '.tcd-answer strong{display:block;margin-bottom:6px;color:var(--text,#f3f1fa);font-weight:650}'
-    + '.tcd-answer a{color:var(--lav,#b6a0ff);text-decoration:underline}'
+    + '.tcd-answer strong{display:block;margin-bottom:6px;color:#171a3b;font-weight:650}'
+    + '.tcd-answer a{color:#674080;text-decoration:underline}'
     + '.tcd-qs{display:flex;flex-direction:column;gap:6px}'
-    + '.tcd-q{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:1px solid rgba(182,160,255,.4);background:transparent;color:var(--soft,#d0cde0);border-radius:12px;padding:9px 12px;font:500 13px inherit;cursor:pointer}'
-    + '.tcd-q:hover{background:rgba(182,160,255,.12)}'
-    + '.tcd-q[aria-expanded="true"]{background:rgba(182,160,255,.18);border-color:var(--lav,#b6a0ff);color:var(--text,#f3f1fa)}'
-    + '.tcd-q:after{content:"+";color:var(--lav,#b6a0ff);font-weight:600}.tcd-q[aria-expanded="true"]:after{content:"−"}'
-    + '.tcd-foot{padding:0 16px 14px;color:var(--muted,#a7a8b9);font-size:12px;line-height:1.45}.tcd-foot a{color:var(--lav,#b6a0ff);text-decoration:underline}'
+    + '.tcd-q{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:1px solid #bda5cf;background:#ffffff;color:#292b4b;border-radius:12px;padding:9px 12px;font:500 13px inherit;cursor:pointer}'
+    + '.tcd-q:hover{background:#f1edf6}'
+    + '.tcd-q[aria-expanded="true"]{background:#e9e1f0;border-color:#674080;color:#171a3b}'
+    + '.tcd-q:after{content:"+";color:#674080;font-weight:600}.tcd-q[aria-expanded="true"]:after{content:"−"}'
+    + '.tcd-foot{padding:0 16px 14px;color:#5b5872;font-size:12px;line-height:1.45}.tcd-foot a{color:#674080;text-decoration:underline}'
     + '@media(max-width:600px){.tcd-launcher{right:12px;bottom:12px;width:50px;height:50px;padding:0;justify-content:center;gap:0}.tcd-launcher>span{display:none}.tcd-launcher svg{width:21px;height:21px}.tcd-panel{right:10px;left:10px;bottom:66px;width:auto;max-height:min(75vh,560px)}}'
     + '@media(prefers-reduced-motion:no-preference){.tcd-panel{animation:tcd-in .18s ease-out}@keyframes tcd-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}';
 
@@ -70,7 +74,7 @@
     document.body.style.paddingBottom = window.innerWidth > 600 ? '64px' : '56px';
     var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
 
-    var launcher = el('button', 'tcd-launcher', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.2 9.2a2.8 2.8 0 1 1 3.9 2.6c-.7.3-1.1.9-1.1 1.6v.3" stroke="#21183a" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="#21183a"/><circle cx="12" cy="12" r="9" stroke="#21183a" stroke-width="1.8"/></svg><span>Quick answers</span>');
+    var launcher = el('button', 'tcd-launcher', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.2 9.2a2.8 2.8 0 1 1 3.9 2.6c-.7.3-1.1.9-1.1 1.6v.3" stroke="#171a35" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="#171a35"/><circle cx="12" cy="12" r="9" stroke="#171a35" stroke-width="1.8"/></svg><span>Quick answers</span>');
     launcher.type = 'button';
     launcher.setAttribute('aria-expanded', 'false');
     launcher.setAttribute('aria-controls', 'tcd-panel');
