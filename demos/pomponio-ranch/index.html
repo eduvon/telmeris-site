@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pomponio Ranch Stallions – Frozen Semen Breeding Demo</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concept demo: mare breeding application and ranch queue for Pomponio Ranch frozen semen contracts.">
+<style>
+  :root{
+    --navy:#1b2f4d;
+    --navy-deep:#182653;
+    --blue:#4054b2;
+    --blue-hover:#33459a;
+    --blue-soft:#eef0f8;
+    --bg:#faf8f8;
+    --card:#ffffff;
+    --ink:#404040;
+    --muted:#6b7280;
+    --line:#e4e1e1;
+    --line-strong:#cfcbcb;
+    --good:#1b2f4d;
+    --good-soft:#eef0f8;
+    --good-line:#c5cce8;
+    --amber:#8a5a00;
+    --amber-soft:#fdf1d6;
+    --amber-line:#e2b95a;
+    --red:#8c2f2f;
+    --red-soft:#f7e8e8;
+    --footer:#020202;
+    --banner:#2a2a2a;
+    --radius:14px;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --display:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,select,textarea{font-family:inherit}
+  .demo-banner{
+    background:var(--banner);color:#fff;
+    display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+    padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));
+    font-size:13px;font-weight:600;letter-spacing:.35px;
+  }
+  .demo-banner .reset{color:#d7dcf3;font-size:12px;padding:4px 0}
+  header.top{
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:16px 16px 14px;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px}
+  header.top .wrap{display:block}
+  .wordmark{
+    margin:0;font-family:var(--display);font-weight:500;font-size:22px;
+    color:var(--navy-deep);letter-spacing:.02em;line-height:1.2;
+  }
+  .sub{margin:3px 0 0;font-size:14px;color:var(--muted);letter-spacing:.04em}
+  .reset{
+    background:none;border:none;color:var(--blue);font-size:13px;font-weight:600;
+    cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:3px;
+    white-space:nowrap;
+  }
+  .reset:hover{color:#fff}
+
+  nav.tabs{
+    position:sticky;top:0;z-index:20;background:var(--bg);
+    border-bottom:1px solid var(--line);padding:10px 16px;
+  }
+  nav.tabs .wrap{padding:0}
+  .tablist{
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;
+  }
+  .tablist button{
+    appearance:none;border:0;background:transparent;color:var(--muted);
+    min-height:48px;border-radius:9px;font-size:15px;font-weight:700;
+    cursor:pointer;padding:8px 10px;
+  }
+  .tablist button[aria-selected="true"]{
+    background:var(--navy);color:#fff;
+  }
+
+  main{padding:20px 0 48px}
+  .panel{display:none}
+  .panel.active{display:block}
+  h2{margin:0 0 6px;font-size:24px;line-height:1.25;color:var(--navy-deep);font-weight:700}
+  h3{
+    margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--navy);
+  }
+  .lead{margin:0 0 18px;color:var(--muted);font-size:15px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;margin:0 0 16px;
+  }
+
+  .fill-row{display:flex;align-items:center;gap:10px;margin:-6px 0 16px;flex-wrap:wrap}
+  .btn{
+    appearance:none;border:0;cursor:pointer;font-weight:700;
+    border-radius:12px;min-height:48px;padding:10px 16px;font-size:15px;
+  }
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover:not(:disabled){background:var(--blue-hover)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-ghost{
+    background:#fff;color:var(--navy);border:1.5px solid var(--line-strong);
+  }
+  .btn-amber{background:var(--amber);color:#fff}
+  .btn-block{width:100%}
+  .btn-sample{
+    background:var(--blue-soft);color:var(--blue);border:1.5px solid #c5cce8;
+    font-size:14px;min-height:44px;padding:8px 14px;
+  }
+
+  .stallions{display:grid;grid-template-columns:1fr;gap:10px}
+  .stallion{
+    text-align:left;background:#fff;border:1.5px solid var(--line-strong);
+    border-radius:12px;padding:12px 12px 10px;cursor:pointer;min-height:88px;
+    color:inherit;display:flex;flex-direction:column;gap:2px;position:relative;
+  }
+  .stallion .nm{font-weight:800;font-size:16px;color:var(--navy-deep);line-height:1.25;padding-right:22px}
+  .stallion .meta{font-size:12px;color:var(--muted);line-height:1.4}
+  .stallion .fee{margin-top:auto;padding-top:8px;font-weight:800;font-size:14px;color:var(--navy)}
+  .stallion .fee span{font-weight:600;color:var(--muted);font-size:12px}
+  .stallion[aria-pressed="true"]{
+    border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 1px var(--blue);
+  }
+  .stallion[aria-pressed="true"]::after{
+    content:"";position:absolute;top:8px;right:8px;width:16px;height:16px;border-radius:50%;
+    background:var(--blue);box-shadow:inset 0 0 0 3px #fff;
+  }
+  .stallion-note{
+    grid-column:1/-1;font-size:13px;color:var(--navy);
+    background:var(--blue-soft);border-radius:10px;padding:10px 12px;margin:0;
+  }
+
+  .fields{display:grid;gap:12px}
+  .fields.two{grid-template-columns:1fr}
+  label.fld{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--navy)}
+  label.fld input, label.fld select{
+    font-size:16px;font-weight:500;color:var(--ink);
+    min-height:48px;padding:10px 12px;border:1.5px solid var(--line-strong);
+    border-radius:10px;background:#fff;width:100%;
+  }
+  label.fld input:focus, label.fld select:focus{
+    outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(64,84,178,.18);
+  }
+  .chips{display:flex;flex-direction:column;gap:8px}
+  .chip{
+    appearance:none;border:1.5px solid var(--line-strong);background:#fff;color:var(--ink);
+    min-height:48px;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700;
+    cursor:pointer;text-align:left;
+  }
+  .chip[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);color:var(--navy-deep);box-shadow:0 0 0 1px var(--blue)}
+  .helper{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+  .inline-note{
+    margin:8px 0 0;font-size:13px;color:var(--navy);
+    background:var(--blue-soft);border-radius:10px;padding:10px 12px;
+  }
+
+  .progress-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--blue-soft);color:var(--navy);border-radius:999px;
+    padding:5px 12px;font-size:13px;font-weight:800;
+  }
+  .progress-pill.warn{background:var(--amber-soft);color:var(--amber)}
+  .progress-pill.good{background:var(--good-soft);color:var(--good)}
+  .check-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .pkt-group{margin-top:12px}
+  .pkt-group h4{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:700}
+  .pkt{display:flex;flex-direction:column;gap:8px}
+  .pkt-item{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    background:#fff;border:1.5px dashed var(--line-strong);border-radius:12px;
+    padding:10px 12px;min-height:52px;cursor:pointer;color:inherit;
+  }
+  .pkt-item.on{border-style:solid;border-color:var(--good-line);background:var(--good-soft)}
+  .pkt-item .box{
+    flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line-strong);
+    background:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;color:transparent;
+  }
+  .pkt-item.on .box{background:var(--good);border-color:var(--good);color:#fff}
+  .pkt-item .lbl{font-size:14px;font-weight:700;color:var(--navy-deep);line-height:1.3}
+  .pkt-item .file{font-size:12px;color:var(--muted);font-weight:500}
+  .err{
+    display:none;margin:0 0 12px;padding:10px 12px;border-radius:10px;
+    background:var(--red-soft);color:var(--red);font-size:14px;font-weight:600;
+  }
+  .err.show{display:block}
+
+  .banner-ok{
+    display:none;background:var(--good-soft);border:1.5px solid var(--good-line);
+    color:var(--good);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-weight:700;font-size:14px;
+  }
+  .banner-ok.show{display:block}
+
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+  .tile{
+    background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;
+  }
+  .tile .big{font-size:32px;font-weight:800;line-height:1.1;color:var(--navy-deep)}
+  .tile .lbl{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.3}
+  .tile.warn{background:var(--amber-soft);border-color:var(--amber-line)}
+  .tile.warn .big{color:var(--amber)}
+
+  .qcard{
+    background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);
+    margin:0 0 12px;overflow:hidden;transition:box-shadow .35s,border-color .35s;
+  }
+  .qcard.just-added{border-color:var(--blue);box-shadow:0 0 0 3px rgba(64,84,178,.25)}
+  .qcard.alert{border-color:var(--amber-line)}
+  .qhead{
+    width:100%;background:#fff;border:0;cursor:pointer;text-align:left;
+    padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+    color:inherit;
+  }
+  .qhead .title{font-size:18px;font-weight:800;color:var(--navy-deep);margin:0}
+  .qhead .who{font-size:13px;color:var(--muted);margin:2px 0 0}
+  .badge{
+    display:inline-block;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;
+    letter-spacing:.02em;white-space:nowrap;flex:none;margin-top:2px;
+  }
+  .badge.wait{background:var(--blue-soft);color:var(--blue)}
+  .badge.ship{background:#e8f1fb;color:#1f4e79}
+  .badge.go{background:var(--navy);color:#fff}
+  .badge.alert{background:var(--amber-soft);color:var(--amber)}
+  .badge.done{background:#eee;color:#555}
+  .qbody{display:none;padding:0 16px 16px;border-top:1px solid var(--line)}
+  .qcard.open .qbody{display:block}
+  .qcard.open .qhead{background:#fbfbfb}
+
+  .timeline{list-style:none;margin:14px 0 8px;padding:0}
+  .timeline li{
+    position:relative;padding:0 0 14px 28px;font-size:14px;font-weight:600;color:var(--muted);
+  }
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{
+    content:"";position:absolute;left:6px;top:22px;bottom:0;width:2px;background:var(--line);
+  }
+  .timeline li:last-child::before{display:none}
+  .timeline li::after{
+    content:"";position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;
+    border:2px solid var(--line-strong);background:#fff;
+  }
+  .timeline li.done{color:var(--good)}
+  .timeline li.done::after{background:var(--good);border-color:var(--good)}
+  .timeline li.now{color:var(--navy-deep);font-weight:800}
+  .timeline li.now::after{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 3px rgba(64,84,178,.2)}
+  .timeline li.now.alert{color:var(--amber)}
+  .timeline li.now.alert::after{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 3px rgba(226,185,90,.35)}
+
+  .detail{font-size:14px;color:var(--ink);margin:10px 0}
+  .detail strong{color:var(--navy-deep)}
+  .alert-box{
+    background:var(--amber-soft);border-left:5px solid var(--amber-line);
+    border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14px;color:var(--amber);
+  }
+  .actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  footer{
+    background:var(--footer);color:#96999f;text-align:center;
+    font-size:12px;padding:18px 16px 28px;padding-bottom:max(28px,env(safe-area-inset-bottom));
+  }
+  @media (min-width:560px){
+    .fields.two{grid-template-columns:1fr 1fr}
+    .chips{flex-direction:row}
+    .chip{flex:1}
+    .wordmark{font-size:26px}
+    .stallions{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:720px){
+    .tiles{grid-template-columns:repeat(4,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="demo-banner">
+  <span>Concept Demo · Sample Data Only</span>
+  <button type="button" class="reset" id="resetDemo">Reset demo</button>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <h1 class="wordmark">Pomponio Ranch Stallions</h1>
+    <p class="sub">Frozen Semen Breeding</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap">
+    <div class="tablist" role="tablist" aria-label="Demo views">
+      <button type="button" role="tab" id="tab-apply" aria-controls="panel-apply" aria-selected="true">Mare Application</button>
+      <button type="button" role="tab" id="tab-queue" aria-controls="panel-queue" aria-selected="false">Ranch Queue</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="panel active" id="panel-apply" role="tabpanel" aria-labelledby="tab-apply">
+    <h2>Mare breeding application</h2>
+    <p class="lead">Stallion, mare details, and the document packet — in one place instead of a PDF and email chain.</p>
+    <div class="fill-row">
+      <button type="button" class="btn btn-sample" id="fillSample">Fill sample mare</button>
+    </div>
+
+    <form id="appForm" novalidate>
+      <div class="card">
+        <h3>1. Choose a stallion</h3>
+        <div class="stallions" id="stallionGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3>2. Mare, owner &amp; vet</h3>
+        <div class="fields">
+          <div class="fields two">
+            <label class="fld">Mare name<input name="mareName" autocomplete="off" required></label>
+            <label class="fld">Date of birth<input name="mareDob" type="date"></label>
+          </div>
+          <div class="fields two">
+            <label class="fld">Breed<input name="mareBreed" autocomplete="off"></label>
+            <label class="fld">Registration #<input name="mareReg" autocomplete="off"></label>
+          </div>
+          <label class="fld">Owner full name <span style="font-weight:500;color:var(--muted)">(as on registration papers)</span>
+            <input name="ownerName" autocomplete="name" required>
+          </label>
+          <div class="fields two">
+            <label class="fld">Daytime phone<input name="ownerPhone" type="tel" inputmode="tel"></label>
+            <label class="fld">Email<input name="ownerEmail" type="email" inputmode="email"></label>
+          </div>
+          <label class="fld">Address<input name="ownerAddress" autocomplete="street-address"></label>
+
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px">Breeding type</div>
+            <div class="chips" id="breedTypeChips"></div>
+            <p class="inline-note" id="surrogateNote" hidden>Same health records and photos are required for the recipient mare.</p>
+          </div>
+
+          <label class="fld">Licensed veterinarian<input name="vetName" autocomplete="off"></label>
+          <label class="fld">Clinic / shipping address<input name="vetAddress" autocomplete="off"></label>
+          <div class="fields two">
+            <label class="fld">Vet phone<input name="vetPhone" type="tel" inputmode="tel"></label>
+            <label class="fld">Vet email<input name="vetEmail" type="email" inputmode="email"></label>
+          </div>
+          <p class="helper">All frozen semen is stored and shipped by Pioneer Equine Hospital (Oakdale, CA) to a licensed veterinarian only.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="check-head">
+          <h3 style="margin:0">3. Document &amp; photo packet</h3>
+          <span class="progress-pill" id="pktPill">0 of 12 attached</span>
+        </div>
+        <div id="packetBox"></div>
+      </div>
+
+      <p class="err" id="formErr" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-block">Submit application</button>
+    </form>
+  </section>
+
+  <section class="panel" id="panel-queue" role="tabpanel" aria-labelledby="tab-queue" hidden>
+    <h2>Ranch queue</h2>
+    <p class="lead">Applications, missing papers, Pioneer shipments, and straw-return deadlines in one list.</p>
+    <div class="banner-ok" id="confirmBanner">Application added to Ranch Queue — missing items flagged automatically</div>
+    <div class="tiles" id="tiles"></div>
+    <div id="queueList"></div>
+  </section>
+</main>
+
+<footer>Concept demo with fictional mare data · Built by Telmeris</footer>
+
+<script>
+(function(){
+  var STALLIONS = [
+    {id:'asb', name:'ASB Conquistador', year:2001, breed:'Belgian Warmblood', height:'16.2 hh', fee:1500, sire:'Clinton', note:''},
+    {id:'jonkheer', name:'Jonkheer Z', year:2002, breed:'Zangersheide', height:'17.1 hh', fee:1500, sire:'Jetset-D', note:'Unused straws must be returned to Pioneer Equine.'},
+    {id:'uno', name:'Uno de Laubry', year:1997, breed:'Belgian Warmblood', height:'16.1 hh', fee:1500, sire:'Galoubet A', note:''},
+    {id:'cappucino', name:'Cappucino', year:2002, breed:'Belgian Warmblood', height:'16.0 hh', fee:1000, sire:'Heartbreaker', note:''}
+  ];
+  var BREED_TYPES = ['AI', 'Surrogate / Recipient Mare', 'ICSI'];
+  var STAGES = [
+    'Applied','Approved','Paid','Shipped (Pioneer)','45/60-Day Vet Check','Straws Returned/Destroyed','Foal Certificate'
+  ];
+  var PACKET = [
+    {id:'passport', group:'Documents', label:'International passport copy', file:'passport-copy.pdf'},
+    {id:'pedigree', group:'Documents', label:'5x5 pedigree', file:'5x5-pedigree.pdf'},
+    {id:'performance', group:'Documents', label:'Performance record', file:'performance-record.pdf'},
+    {id:'vetcert', group:'Documents', label:'Vet certificate of good health', file:'health-cert.pdf'},
+    {id:'vetrecords', group:'Documents', label:'2 years of vet records', file:'vet-records-2yr.pdf'},
+    {id:'history', group:'Documents', label:'Full breeding / recipient carry history', file:'breeding-history.pdf'},
+    {id:'head', group:'Recent Photos', label:'Head-on', file:'photo-head.jpg'},
+    {id:'rear', group:'Recent Photos', label:'Rear', file:'photo-rear.jpg'},
+    {id:'left', group:'Recent Photos', label:'Left side', file:'photo-left.jpg'},
+    {id:'right', group:'Recent Photos', label:'Right side', file:'photo-right.jpg'},
+    {id:'frontfeet', group:'Recent Photos', label:'Front feet', file:'photo-front-feet.jpg'},
+    {id:'rearfeet', group:'Recent Photos', label:'Rear feet', file:'photo-rear-feet.jpg'}
+  ];
+  var SAMPLE_ATTACHED = ['passport','pedigree','performance','vetcert','head','rear','left','right'];
+  // stage = current timeline index. Applied (0) is completed on submit.
+  var ACTIONS = [
+    null,
+    {label:'Approve mare', next:2},
+    {label:'Mark fee paid', next:3},
+    {label:'Mark shipped', next:4},
+    {label:'Log 45/60-day vet checks', next:5},
+    {label:'Log straw return', next:6},
+    {label:'Issue foal certificate', next:7}
+  ];
+
+  function money(n){ return '$' + n.toLocaleString('en-US'); }
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function stallionById(id){ for (var i=0;i<STALLIONS.length;i++) if (STALLIONS[i].id===id) return STALLIONS[i]; }
+  function pktCount(map){
+    var n=0; PACKET.forEach(function(p){ if (map[p.id]) n++; }); return n;
+  }
+  function missingLabels(map){
+    return PACKET.filter(function(p){ return !map[p.id]; }).map(function(p){ return p.label; });
+  }
+  function emptyPacket(){ var m={}; PACKET.forEach(function(p){ m[p.id]=false; }); return m; }
+  function packetFromList(ids){
+    var m=emptyPacket(); ids.forEach(function(id){ m[id]=true; }); return m;
+  }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  function seedContracts(){
+    return [
+      {
+        id:'belladonna', mare:'Belladonna V', owner:'Rachel Vance', stallionId:'asb',
+        breedType:'AI', stage:1, done:false, deadline:false,
+        packet:packetFromList(['passport','pedigree','performance','vetcert','history','head','rear','left','right']),
+        vetName:'Dr. Leah Okonkwo', vetAddress:'Bay Hills Equine, 2200 Sand Hill Rd, Menlo Park, CA',
+        vetPhone:'(650) 555-0160', vetEmail:'lokonkwo.dvm@example.com',
+        note:'Waiting on remaining packet items before mare approval.'
+      },
+      {
+        id:'calista', mare:'Calista K', owner:'David Mercer', stallionId:'cappucino',
+        breedType:'ICSI', stage:3, done:false, deadline:false,
+        packet:packetFromList(PACKET.map(function(p){ return p.id; })),
+        vetName:'Dr. Hannah Ruiz', vetAddress:'Valley Sport Horse, 410 Oakdale Rd, Oakdale, CA',
+        vetPhone:'(209) 555-0133', vetEmail:'hruiz.dvm@example.com',
+        note:'Mare approved, fee paid, ready to release frozen dose via Pioneer Equine to Dr. Hannah Ruiz.'
+      },
+      {
+        id:'lumina', mare:'Lumina Z', owner:'Claire Bennett', stallionId:'jonkheer',
+        breedType:'AI', stage:5, done:false, deadline:true,
+        packet:packetFromList(PACKET.map(function(p){ return p.id; })),
+        vetName:'Dr. Tomas Greer', vetAddress:'Foothill Equine, 92 Pioneer Ave, Oakdale, CA',
+        vetPhone:'(209) 555-0177', vetEmail:'tgreer.dvm@example.com',
+        note:'60-day vet verification logged. Unused Jonkheer Z straws due back to Pioneer Equine in 2 business days. Contract: return or destroy unused straws within 5 business days or $24,000 liquidated damages.'
+      },
+      {
+        id:'sienna', mare:'Sienna BWP', owner:'Mark Delgado', stallionId:'uno',
+        breedType:'Surrogate / Recipient Mare', stage:6, done:false, deadline:false,
+        packet:packetFromList(PACKET.map(function(p){ return p.id; })),
+        vetName:'Dr. Amelie Vos', vetAddress:'Recipient Mare Program, 15 Orchard Lane, Livermore, CA',
+        vetPhone:'(925) 555-0188', vetEmail:'avos.dvm@example.com',
+        note:'45 & 60-day vet checks signed, unused straws returned, breeding dates logged for Stallion Report. Ready to issue Belgian Warmblood Registry foal certificate.'
+      }
+    ];
+  }
+
+  var state = {
+    stallionId: null,
+    breedType: 'AI',
+    packet: emptyPacket(),
+    contracts: seedContracts(),
+    openId: null,
+    highlightId: null
+  };
+
+  var form = document.getElementById('appForm');
+
+  function statusInfo(c){
+    if (c.done) return {label:'Complete', cls:'done'};
+    if (c.deadline) return {label:'Action Needed', cls:'alert'};
+    if (c.stage<=1){
+      return pktCount(c.packet)<12 ? {label:'Awaiting Docs', cls:'wait'} : {label:'Awaiting Approval', cls:'wait'};
+    }
+    if (c.stage===3) return {label:'Ready to Ship', cls:'ship'};
+    if (c.stage===4) return {label:'Shipped', cls:'ship'};
+    if (c.stage===6) return {label:'Foal Cert Ready', cls:'go'};
+    return {label:STAGES[c.stage], cls:'wait'};
+  }
+
+  function renderStallions(){
+    var box = document.getElementById('stallionGrid');
+    var html = STALLIONS.map(function(s){
+      return '<button type="button" class="stallion" data-stallion="'+s.id+'" aria-pressed="'+(state.stallionId===s.id?'true':'false')+'">'+
+        '<div class="nm">'+esc(s.name)+'</div>'+
+        '<div class="meta">'+s.year+' · '+esc(s.breed)+'<br>'+esc(s.height)+' · Frozen<br>Sire: '+esc(s.sire)+'</div>'+
+        '<div class="fee">'+money(s.fee)+' <span>stud fee</span></div>'+
+      '</button>';
+    }).join('');
+    var sel = stallionById(state.stallionId);
+    if (sel && sel.note){
+      html += '<p class="stallion-note">'+esc(sel.note)+'</p>';
+    }
+    box.innerHTML = html;
+  }
+
+  function renderBreedTypes(){
+    document.getElementById('breedTypeChips').innerHTML = BREED_TYPES.map(function(t){
+      return '<button type="button" class="chip" data-breed="'+esc(t)+'" aria-pressed="'+(state.breedType===t?'true':'false')+'">'+esc(t)+'</button>';
+    }).join('');
+    document.getElementById('surrogateNote').hidden = state.breedType !== 'Surrogate / Recipient Mare';
+  }
+
+  function renderPacket(targetId, map, interactive){
+    var groups = ['Documents','Recent Photos'];
+    var html = groups.map(function(g){
+      var items = PACKET.filter(function(p){ return p.group===g; }).map(function(p){
+        var on = !!map[p.id];
+        var inner = '<span class="box">'+(on?'✓':'')+'</span><span><span class="lbl">'+esc(p.label)+'</span>'+
+          (on?'<br><span class="file">'+esc(p.file)+'</span>':'<br><span class="file">'+(interactive?'Tap to attach':'Missing')+'</span>')+
+          '</span>';
+        if (interactive){
+          return '<button type="button" class="pkt-item'+(on?' on':'')+'" data-pkt="'+p.id+'">'+inner+'</button>';
+        }
+        return '<div class="pkt-item'+(on?' on':'')+'">'+inner+'</div>';
+      }).join('');
+      return '<div class="pkt-group"><h4>'+g+' (6)</h4><div class="pkt">'+items+'</div></div>';
+    }).join('');
+    document.getElementById(targetId).innerHTML = html;
+  }
+
+  function updatePktPill(){
+    var n = pktCount(state.packet);
+    var pill = document.getElementById('pktPill');
+    pill.textContent = n+' of 12 attached';
+    pill.className = 'progress-pill'+(n===12?' good':(n>0?' warn':''));
+  }
+
+  function renderFormPacket(){
+    renderPacket('packetBox', state.packet, true);
+    updatePktPill();
+  }
+
+  function tiles(){
+    var active=0, waiting=0, shipped=0, deadlines=0;
+    state.contracts.forEach(function(c){
+      if (!c.done) active++;
+      if (!c.done && c.stage<=1) waiting++;
+      if (!c.done && c.stage>=4) shipped++;
+      if (c.deadline) deadlines++;
+    });
+    return {active:active, waiting:waiting, shipped:shipped, deadlines:deadlines};
+  }
+
+  function renderTiles(){
+    var t = tiles();
+    document.getElementById('tiles').innerHTML =
+      '<div class="tile"><div class="big">'+t.active+'</div><div class="lbl">Active Contracts</div></div>'+
+      '<div class="tile"><div class="big">'+t.waiting+'</div><div class="lbl">Waiting on Docs / Approval</div></div>'+
+      '<div class="tile"><div class="big">'+t.shipped+'</div><div class="lbl">Shipped via Pioneer Equine</div></div>'+
+      '<div class="tile'+(t.deadlines?' warn':'')+'"><div class="big">'+t.deadlines+'</div><div class="lbl">Deadlines Coming Up</div></div>';
+  }
+
+  function timelineHtml(c){
+    return '<ol class="timeline">'+STAGES.map(function(label, i){
+      var cls = '';
+      if (c.done || i < c.stage) cls = 'done';
+      else if (i === c.stage) cls = 'now'+(c.deadline && i===5 ? ' alert' : '');
+      return '<li class="'+cls+'">'+esc(label)+'</li>';
+    }).join('')+'</ol>';
+  }
+
+  function actionFor(c){
+    if (c.done) return null;
+    return ACTIONS[c.stage];
+  }
+
+  function renderQueue(){
+    renderTiles();
+    var html = state.contracts.map(function(c){
+      var s = stallionById(c.stallionId);
+      var st = statusInfo(c);
+      var n = pktCount(c.packet);
+      var miss = missingLabels(c.packet);
+      var open = state.openId===c.id;
+      var action = actionFor(c);
+      var approveBlocked = c.stage<=1 && n<12;
+      var body =
+        timelineHtml(c)+
+        (c.deadline ? '<div class="alert-box"><strong>Amber alert.</strong> '+esc(c.note)+'</div>' :
+          (c.note ? '<p class="detail">'+esc(c.note)+'</p>' : ''))+
+        '<p class="detail"><strong>Stud fee:</strong> '+money(s.fee)+' · Frozen<br>'+
+        '<strong>Ship to:</strong> '+esc(c.vetName)+' · '+esc(c.vetAddress)+'<br>'+
+        esc(c.vetPhone)+' · '+esc(c.vetEmail)+'</p>'+
+        '<div class="check-head"><h3 style="margin:0">Packet</h3><span class="progress-pill'+(n===12?' good':' warn')+'">'+n+' of 12 attached</span></div>'+
+        (miss.length ? '<p class="detail">Missing: '+esc(miss.join(', '))+'</p>' : '')+
+        '<div id="pkt-'+c.id+'"></div>'+
+        (action ? '<div class="actions"><button type="button" class="btn '+(c.deadline?'btn-amber':'btn-navy')+' btn-block" data-advance="'+c.id+'"'+(approveBlocked?' disabled':'')+'>'+
+          esc(action.label)+(approveBlocked?' (attach remaining items first)':'')+'</button></div>' : '');
+      return '<article class="qcard'+(open?' open':'')+(state.highlightId===c.id?' just-added':'')+(c.deadline?' alert':'')+'" data-card="'+c.id+'">'+
+        '<button type="button" class="qhead" data-toggle="'+c.id+'" aria-expanded="'+(open?'true':'false')+'">'+
+          '<div><p class="title">'+esc(c.mare)+'</p>'+
+          '<p class="who">'+esc(c.owner)+' · '+esc(s.name)+' · '+esc(c.breedType)+'</p></div>'+
+          '<span class="badge '+st.cls+'">'+esc(st.label)+'</span>'+
+        '</button>'+
+        '<div class="qbody">'+body+'</div>'+
+      '</article>';
+    }).join('');
+    document.getElementById('queueList').innerHTML = html;
+    state.contracts.forEach(function(c){
+      if (state.openId===c.id){
+        renderPacket('pkt-'+c.id, c.packet, c.stage<=1 && !c.done);
+        var box = document.getElementById('pkt-'+c.id);
+        if (box && c.stage<=1 && !c.done){
+          box.addEventListener('click', function(e){
+            var btn = e.target.closest('[data-pkt]');
+            if (!btn) return;
+            c.packet[btn.getAttribute('data-pkt')] = !c.packet[btn.getAttribute('data-pkt')];
+            renderQueue();
+          });
+        }
+      }
+    });
+  }
+
+  function showTab(which){
+    var apply = which==='apply';
+    document.getElementById('panel-apply').classList.toggle('active', apply);
+    document.getElementById('panel-apply').hidden = !apply;
+    document.getElementById('panel-queue').classList.toggle('active', !apply);
+    document.getElementById('panel-queue').hidden = apply;
+    document.getElementById('tab-apply').setAttribute('aria-selected', apply?'true':'false');
+    document.getElementById('tab-queue').setAttribute('aria-selected', !apply?'true':'false');
+    window.scrollTo(0,0);
+  }
+
+  function fillSample(){
+    state.stallionId = 'asb';
+    state.breedType = 'AI';
+    state.packet = packetFromList(SAMPLE_ATTACHED);
+    var f = form.elements;
+    f.mareName.value = 'Aurelia HF';
+    f.mareDob.value = '2018-03-14';
+    f.mareBreed.value = 'Belgian Warmblood';
+    f.mareReg.value = 'BWP 18-44021';
+    f.ownerName.value = 'Elena Hart';
+    f.ownerPhone.value = '(650) 555-0148';
+    f.ownerEmail.value = 'elena.hart@example.com';
+    f.ownerAddress.value = '2140 Mountain Home Rd, Woodside, CA 94062';
+    f.vetName.value = 'Dr. Priya Nair';
+    f.vetAddress.value = 'Peninsula Equine, 850 Willow Rd, Menlo Park, CA 94025';
+    f.vetPhone.value = '(650) 555-0194';
+    f.vetEmail.value = 'pnair.dvm@example.com';
+    document.getElementById('formErr').classList.remove('show');
+    renderStallions();
+    renderBreedTypes();
+    renderFormPacket();
+  }
+
+  function resetDemo(){
+    state.stallionId = null;
+    state.breedType = 'AI';
+    state.packet = emptyPacket();
+    state.contracts = seedContracts();
+    state.openId = null;
+    state.highlightId = null;
+    form.reset();
+    document.getElementById('formErr').classList.remove('show');
+    document.getElementById('confirmBanner').classList.remove('show');
+    renderStallions();
+    renderBreedTypes();
+    renderFormPacket();
+    renderQueue();
+    showTab('apply');
+  }
+
+  document.getElementById('stallionGrid').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-stallion]');
+    if (!btn) return;
+    state.stallionId = btn.getAttribute('data-stallion');
+    renderStallions();
+  });
+  document.getElementById('breedTypeChips').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-breed]');
+    if (!btn) return;
+    state.breedType = btn.getAttribute('data-breed');
+    renderBreedTypes();
+  });
+  document.getElementById('packetBox').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-pkt]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-pkt');
+    state.packet[id] = !state.packet[id];
+    renderFormPacket();
+  });
+  document.getElementById('fillSample').addEventListener('click', fillSample);
+  document.getElementById('resetDemo').addEventListener('click', resetDemo);
+  document.getElementById('tab-apply').addEventListener('click', function(){ showTab('apply'); });
+  document.getElementById('tab-queue').addEventListener('click', function(){ showTab('queue'); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = form.elements;
+    var err = document.getElementById('formErr');
+    if (!state.stallionId || !f.mareName.value.trim() || !f.ownerName.value.trim()){
+      err.textContent = 'Choose a stallion and enter mare and owner names to submit.';
+      err.classList.add('show');
+      return;
+    }
+    err.classList.remove('show');
+    var id = 'app-'+Date.now();
+    var contract = {
+      id:id,
+      mare:f.mareName.value.trim(),
+      owner:f.ownerName.value.trim(),
+      stallionId:state.stallionId,
+      breedType:state.breedType,
+      stage:1,
+      done:false,
+      deadline:false,
+      packet:clone(state.packet),
+      vetName:f.vetName.value.trim() || 'Licensed veterinarian TBD',
+      vetAddress:f.vetAddress.value.trim() || 'Shipping address TBD',
+      vetPhone:f.vetPhone.value.trim() || '',
+      vetEmail:f.vetEmail.value.trim() || '',
+      note: pktCount(state.packet)<12 ? 'Missing items flagged automatically from the application packet.' : 'Packet complete — ready for mare approval.'
+    };
+    state.contracts.unshift(contract);
+    state.openId = id;
+    state.highlightId = id;
+    document.getElementById('confirmBanner').classList.add('show');
+    renderQueue();
+    showTab('queue');
+    setTimeout(function(){ state.highlightId = null; var el=document.querySelector('.just-added'); if(el) el.classList.remove('just-added'); }, 2800);
+  });
+
+  document.getElementById('queueList').addEventListener('click', function(e){
+    var tog = e.target.closest('[data-toggle]');
+    if (tog){
+      var id = tog.getAttribute('data-toggle');
+      state.openId = state.openId===id ? null : id;
+      renderQueue();
+      return;
+    }
+    var adv = e.target.closest('[data-advance]');
+    if (!adv || adv.disabled) return;
+    var cid = adv.getAttribute('data-advance');
+    var c = null;
+    for (var i=0;i<state.contracts.length;i++) if (state.contracts[i].id===cid) c = state.contracts[i];
+    if (!c) return;
+    var act = actionFor(c);
+    if (!act) return;
+    if (c.stage<=1 && pktCount(c.packet)<12) return;
+    c.stage = act.next;
+    if (c.stage>=7){ c.stage=6; c.done=true; c.deadline=false; c.note='Belgian Warmblood Registry foal certificate issued. Contract complete.'; }
+    else {
+      if (c.stage>=6) c.deadline=false;
+      if (c.stage===2) c.note='Mare approved. Waiting on stud fee.';
+      if (c.stage===3) c.note='Mare approved, fee paid, ready to release frozen dose via Pioneer Equine to '+c.vetName+'.';
+      if (c.stage===4) c.note='Frozen dose shipped via Pioneer Equine Hospital (Oakdale, CA) to '+c.vetName+'.';
+      if (c.stage===5) c.note='45- and 60-day vet verifications logged.';
+      if (c.stage===6) c.note='Unused straws returned or destroyed. Breeding dates logged for Stallion Report. Ready to issue Belgian Warmblood Registry foal certificate.';
+    }
+    document.getElementById('confirmBanner').classList.remove('show');
+    renderQueue();
+  });
+
+  renderStallions();
+  renderBreedTypes();
+  renderFormPacket();
+  renderQueue();
+})();
+</script>
+</body>
+</html>
