@@ -24,8 +24,8 @@
       a: 'We work in four steps: Assess (map the workflow with your team), Build (a focused solution designed around your systems), Adopt (put it into everyday use with the people who do the work), and Measure (review what changed). The scope and timing depend on the workflow, the systems involved, and your requirements.'
     },
     {
-      id: 'cutsheet', label: 'What is the beef cut sheet?',
-      a: 'The beef cut sheet is a guided cut sheet for farms and ranches that sell beef by the share. Customers choose each cut step by step on their phone, and the processor gets a complete sheet laid out like their own form. <a href="/cutsheet/">Explore the beef cut sheet →</a>'
+      id: 'meatsheets', label: 'What is MeatSheets?',
+      a: 'MeatSheets is a digital cut sheet for farms and ranches. It started with one farm’s beef cut sheet and made it easier for customers to choose their cuts and send clear instructions to the processor. Other farms can use it too. <a href="https://meatsheets.co">Explore MeatSheets →</a>'
     },
     {
       id: 'partners', label: 'Do you work with technology partners?',
